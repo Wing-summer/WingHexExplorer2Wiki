@@ -1,0 +1,9 @@
+{
+    "Id": "HelloWingPlugin",
+    "SDK": 22,
+    "Version": "1.0.0",
+    "Vendor": "WingHexExplorer2 documentation",
+    "Author": "WingHexExplorer2 documentation",
+    "License": "CC-BY-NC-SA-4.0",
+    "Dependencies": []
+}

@@ -1,0 +1,228 @@
+main:
+  - title: 主页
+    url: /
+  - title: 博客
+    url: /posts/
+  - title: 文档
+    url: /docs/
+  - title: 关于
+    url: /about/
+
+english_subtitle: Hex and binary explorer
+main-en:
+  - title: Home
+    url: /en/
+  - title: Blog (中文)
+    url: /posts/
+  - title: Documentation
+    url: /en/docs/
+  - title: About
+    url: /en/about/
+
+guide-zh:
+  - title: 用户手册
+    description: "从安装和查看可执行文件开始，再学习编辑、搜索、比较和工作区。"
+    children:
+      - title: "安装与启动"
+        url: /docs/zh/user/installation/
+        description: "检查安装包、宿主版本和启动方式。"
+      - title: "快速入门"
+        url: /docs/zh/user/quick-start/
+        description: "打开程序自身，识别可执行文件的文件头。"
+      - title: "编辑器界面"
+        url: /docs/zh/user/interface/
+        description: "识别地址、字节、文本和数值显示。"
+      - title: "文件操作"
+        url: /docs/zh/user/file-operations/
+        description: "打开文件或设备并导出选区。"
+      - title: "编辑与保存"
+        url: /docs/zh/user/edit-and-save/
+        description: "使用覆盖、插入、撤销和另存为。"
+      - title: "光标与选区"
+        url: /docs/zh/user/selections/
+        description: "定位光标并调整多段选区。"
+      - title: "查找与跳转"
+        url: /docs/zh/user/search-and-compare/
+        description: "按字节或文本查找，并跳到指定偏移。"
+      - title: "二进制比较"
+        url: /docs/zh/user/binary-comparison/
+        description: "识别差异区间并同步浏览两个版本。"
+      - title: "书签与工作区"
+        url: /docs/zh/user/workspaces/
+        description: "保存并恢复书签和字段标注。"
+      - title: "视图与布局"
+        url: /docs/zh/user/windows/
+        description: "克隆视图、停靠面板并保存布局。"
+      - title: "超大文件编辑"
+        url: /docs/zh/user/large-files/
+        description: "估算编辑缓存与保存所需的临时空间。"
+      - title: "插件管理"
+        url: /docs/zh/user/plugins/
+        description: "安装插件并定位加载错误。"
+      - title: "应用设置"
+        url: /docs/zh/user/settings/
+        description: "设置界面、字体和视图默认值。"
+  - title: 脚本开发
+    description: "先运行脚本并读取活动文档，再处理结构、调试和交付。"
+    children:
+      - title: "第一个 Luau 脚本"
+        url: /docs/zh/scripting/quick-start/
+        description: "运行 Luau 脚本，读取示例文件的签名。"
+      - title: "脚本编辑器"
+        url: /docs/zh/scripting/editor/
+        description: "使用补全、诊断和定义跳转。"
+      - title: "脚本设置与格式化"
+        url: /docs/zh/scripting/settings-and-format/
+        description: "设置格式化规则和脚本文件权限。"
+      - title: "Luau 模块"
+        url: /docs/zh/scripting/modules/
+        description: "从项目、标准库和宿主导入模块。"
+      - title: "读取文档"
+        url: /docs/zh/scripting/reader/
+        description: "在文档句柄的作用域内按偏移读取字节。"
+      - title: "写入与撤销"
+        url: /docs/zh/scripting/ctl/
+        description: "修改字节并验证撤销结果。"
+      - title: "分析二进制文件"
+        url: /docs/zh/scripting/documents/
+        description: "解析可执行文件的结构并生成字段标注。"
+      - title: "脚本界面与工具"
+        url: /docs/zh/scripting/ui-and-utilities/
+        description: "接入文件选择和消息反馈。"
+      - title: "运行与调试"
+        url: /docs/zh/scripting/debug-and-run/
+        description: "调试断点并查看后台任务输出。"
+      - title: "脚本项目与打包"
+        url: /docs/zh/scripting/projects/
+        description: "组织多文件项目并生成可分发的脚本包。"
+      - title: "无头脚本"
+        url: /docs/zh/scripting/headless/
+        description: "从终端运行单次任务或常驻脚本。"
+  - title: 插件开发
+    description: "先配置开发环境，再从 C++ 或 Luau 任选一条路径。设备、调试与发布章节适用于对应的插件类型。"
+    children:
+      - title: "插件开发环境"
+        url: /docs/zh/plugins/environment/
+        description: "选择插件类型并准备 SDK 或脚本项目。"
+      - title: "C++ 插件"
+        url: /docs/zh/plugins/cpp/
+        description: "编译并装载最小原生插件。"
+      - title: "Luau 插件"
+        url: /docs/zh/plugins/luau/
+        description: "运行最小 Luau 插件，调用工具按钮和服务。"
+      - title: "插件生命周期"
+        url: /docs/zh/plugins/lifecycle-and-api/
+        description: "了解初始化、回调、服务和卸载。"
+      - title: "设备插件"
+        url: /docs/zh/plugins/devices/
+        description: "实现可定位的字节设备并验证读写边界。"
+      - title: "插件调试"
+        url: /docs/zh/plugins/debugging/
+        description: "定位发现、加载和回调问题。"
+      - title: "插件发布"
+        url: /docs/zh/plugins/distribution/
+        description: "打包插件，验证证书和安装结果。"
+
+guide-en:
+  - title: User guide
+    description: "Install WingHexExplorer2 and inspect the executable before working through editing, search, comparison, and workspaces."
+    children:
+      - title: "Installation"
+        url: /docs/en/user/installation/
+        description: "Check the installation package, host version, and startup modes."
+      - title: "Quick Start"
+        url: /docs/en/user/quick-start/
+        description: "Open the application executable and identify its file header."
+      - title: "Editor Interface"
+        url: /docs/en/user/interface/
+        description: "Read the address, byte, text, and numeric views."
+      - title: "File Operations"
+        url: /docs/en/user/file-operations/
+        description: "Open a file or a device and export a selection."
+      - title: "Edit and Save"
+        url: /docs/en/user/edit-and-save/
+        description: "Use overwrite, insert, undo, and Save As."
+      - title: "Cursor and Selections"
+        url: /docs/en/user/selections/
+        description: "Position the cursor and adjust multiple selection ranges."
+      - title: "Find and Jump"
+        url: /docs/en/user/search-and-compare/
+        description: "Find bytes or text and jump to a file offset."
+      - title: "Binary Comparison"
+        url: /docs/en/user/binary-comparison/
+        description: "Read difference ranges and navigate two revisions together."
+      - title: "Bookmarks and Workspaces"
+        url: /docs/en/user/workspaces/
+        description: "Save and restore bookmarks and field annotations."
+      - title: "Views and Layouts"
+        url: /docs/en/user/windows/
+        description: "Clone a view, dock panels, and save a layout."
+      - title: "Very Large Files"
+        url: /docs/en/user/large-files/
+        description: "Plan memory and temporary storage for large edits."
+      - title: "Manage Plugins"
+        url: /docs/en/user/plugins/
+        description: "Install plugins and diagnose loading errors."
+      - title: "Application Settings"
+        url: /docs/en/user/settings/
+        description: "Set interface preferences, fonts, and view defaults."
+  - title: Scripting
+    description: "Run a script and read the active document, then work through structure analysis, debugging, and packaging."
+    children:
+      - title: "First Luau Script"
+        url: /docs/en/scripting/quick-start/
+        description: "Run Luau and read the signature from a sample file."
+      - title: "Script Editor"
+        url: /docs/en/scripting/editor/
+        description: "Use completion, diagnostics, and Go to Definition."
+      - title: "Script Settings and Formatting"
+        url: /docs/en/scripting/settings-and-format/
+        description: "Configure formatting and script file permissions."
+      - title: "Luau Modules"
+        url: /docs/en/scripting/modules/
+        description: "Import modules from the project, standard library, and host."
+      - title: "Read Documents"
+        url: /docs/en/scripting/reader/
+        description: "Read bytes at an offset within a document handle’s scope."
+      - title: "Write and Undo"
+        url: /docs/en/scripting/ctl/
+        description: "Edit bytes and verify the result of undoing the change."
+      - title: "Analyze Binary Files"
+        url: /docs/en/scripting/documents/
+        description: "Parse an executable and annotate its fields."
+      - title: "Script UI and Utilities"
+        url: /docs/en/scripting/ui-and-utilities/
+        description: "Use a file picker and report results to the user."
+      - title: "Run and Debug"
+        url: /docs/en/scripting/debug-and-run/
+        description: "Debug breakpoints and inspect background task output."
+      - title: "Script Projects and Packages"
+        url: /docs/en/scripting/projects/
+        description: "Organize a multi-file project and build a distributable package."
+      - title: "Headless Scripts"
+        url: /docs/en/scripting/headless/
+        description: "Run one-shot tasks or live scripts from the terminal."
+  - title: Plugin development
+    description: "Set up the development environment, then choose either C++ or Luau. Continue with devices, debugging, and distribution as relevant."
+    children:
+      - title: "Plugin Development Setup"
+        url: /docs/en/plugins/environment/
+        description: "Choose a plugin type and prepare the SDK or script project."
+      - title: "C++ Plugins"
+        url: /docs/en/plugins/cpp/
+        description: "Build and load a minimal native plugin."
+      - title: "Luau Plugins"
+        url: /docs/en/plugins/luau/
+        description: "Run a minimal Luau plugin and exercise its button and service."
+      - title: "Plugin Lifecycle"
+        url: /docs/en/plugins/lifecycle-and-api/
+        description: "Trace initialization, callbacks, services, and unloading."
+      - title: "Device Plugins"
+        url: /docs/en/plugins/devices/
+        description: "Implement a seekable byte source and verify I/O boundaries."
+      - title: "Plugin Debugging"
+        url: /docs/en/plugins/debugging/
+        description: "Diagnose discovery, loading, and callback failures."
+      - title: "Distribute Plugins"
+        url: /docs/en/plugins/distribution/
+        description: "Package a plugin and verify certificates and installation."

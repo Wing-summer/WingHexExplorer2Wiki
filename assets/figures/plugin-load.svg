@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 621" width="1260" height="621" role="img" aria-labelledby="title">
+  <title id="title">原生库与 Luau 包的装载路径</title>
+  <style>
+    text { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #f5f7fc; }
+    .heading { font-size: 42px; font-weight: bold; }
+    .label { font-size: 31px; font-weight: bold; }
+    .sub { font-size: 26px; fill: #c1d0e8; }
+    .value, .result { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+    .value { font-size: 30px; }
+    .result { font-size: 26px; fill: #c1d0e8; }
+  </style>
+  <rect width="1260" height="621" fill="#151b27"/>
+  <text x="46" y="68" class="heading" text-anchor="start">原生库与 Luau 包的装载路径</text>
+  <text x="47" y="112" class="sub" text-anchor="start">读取声明、校验启用状态，按依赖顺序装载</text>
+  <path d="M630 237 L310 305" fill="none" stroke="#64d2ea" stroke-width="5"/>
+  <path d="M310 305 L325.7 292.6 L329.4 310.0 Z" fill="#64d2ea"/>
+  <path d="M630 237 L950 305" fill="none" stroke="#ffcb79" stroke-width="5"/>
+  <path d="M950 305 L930.6 310.0 L934.3 292.6 Z" fill="#ffcb79"/>
+  <path d="M310 397 L630 485" fill="none" stroke="#64d2ea" stroke-width="5"/>
+  <path d="M630 485 L610.4 488.8 L615.1 471.7 Z" fill="#64d2ea"/>
+  <path d="M950 397 L630 485" fill="none" stroke="#ffcb79" stroke-width="5"/>
+  <path d="M630 485 L644.9 471.7 L649.6 488.8 Z" fill="#ffcb79"/>
+  <rect x="460" y="145" width="340" height="92" rx="14" fill="#232e40" stroke="#a9e7a8" stroke-width="3"/>
+  <text x="630" y="182" class="label" text-anchor="middle">候选元数据</text>
+  <text x="630" y="217" class="sub" text-anchor="middle">ID、SDK、证书与依赖</text>
+  <rect x="140" y="305" width="340" height="92" rx="14" fill="#232e40" stroke="#64d2ea" stroke-width="3"/>
+  <text x="310" y="342" class="label" text-anchor="middle">原生插件库</text>
+  <text x="310" y="377" class="sub" text-anchor="middle">QPluginLoader</text>
+  <rect x="780" y="305" width="340" height="92" rx="14" fill="#232e40" stroke="#ffcb79" stroke-width="3"/>
+  <text x="950" y="342" class="label" text-anchor="middle">Luau 插件包</text>
+  <text x="950" y="377" class="sub" text-anchor="middle">独立 VM 与宿主适配器</text>
+  <rect x="460" y="485" width="340" height="92" rx="14" fill="#232e40" stroke="#a9e7a8" stroke-width="3"/>
+  <text x="630" y="522" class="label" text-anchor="middle">宿主初始化</text>
+  <text x="630" y="557" class="sub" text-anchor="middle">接入函数表，初始化并登记能力</text>
+</svg>

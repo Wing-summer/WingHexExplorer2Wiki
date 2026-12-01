@@ -1,0 +1,17 @@
+{% assign screenshot = site.data.screenshots[include.id] %}
+{% if screenshot %}
+{% assign themes = 'dark,light' | split: ',' %}
+{% for theme in themes %}
+{% assign image = screenshot[theme] %}
+{% assign full_image = image.high_density | default: image.path %}
+<figure class="screenshot--{{ theme }} software-screenshot{% if image.high_density %} software-screenshot--high-density{% endif %}">
+  <a href="{{ full_image | relative_url }}" style="--screenshot-source-width: {{ image.width }}px">
+    <img src="{{ image.path | relative_url }}"
+         {% if image.high_density %}srcset="{{ image.path | relative_url }} 1x, {{ image.high_density | relative_url }} 2x"{% endif %}
+         width="{{ image.width }}" height="{{ image.height }}"
+         alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+  </a>
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
+{% endfor %}
+{% endif %}

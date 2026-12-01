@@ -1,0 +1,27 @@
+---
+search: false
+---
+
+@use "sass:meta";
+@use "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'dark' }}" as skin;
+
+@include meta.load-css("minimal-mistakes", $with: meta.module-variables("skin"));
+@include meta.load-css("winghex-theme-controls");
+
+:root {
+  color-scheme: dark;
+  --site-section-rule: #465060;
+  --site-inline-background: #303947;
+  --site-inline-text: #c8edf4;
+  --site-section-banner-background: #222e3a;
+  --site-section-banner-text: #edf4f8;
+  --site-section-banner-pattern: rgba(111, 194, 214, 0.20);
+  --site-theme-hover: #3c4857;
+  --site-code-control: #d3e4ea;
+  --site-theme-focus: #74d9e0;
+}
+
+.screenshot--light,
+.site-theme-toggle__moon {
+  display: none;
+}

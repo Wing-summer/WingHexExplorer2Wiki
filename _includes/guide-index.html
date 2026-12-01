@@ -1,0 +1,16 @@
+<div class="guide-tracks">
+{% for section in site.data.navigation[page.guide_navigation] %}
+<section class="guide-track">
+<h2>{{ section.title | escape }}</h2>
+<p>{{ section.description | escape }}</p>
+<ol>
+{% for entry in section.children %}
+<li>
+<a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+<span>{{ entry.description | escape }}</span>
+</li>
+{% endfor %}
+</ol>
+</section>
+{% endfor %}
+</div>

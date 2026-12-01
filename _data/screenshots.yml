@@ -1,0 +1,207 @@
+home-overview-zh:
+  dark: {path: /assets/screenshots/home-overview-zh-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/home-overview-zh-dark@2x.png}
+  light: {path: /assets/screenshots/home-overview-zh-light.png, width: 1436, height: 896, high_density: /assets/screenshots/home-overview-zh-light@2x.png}
+
+script-first-run-zh:
+  dark: {path: /assets/screenshots/script-first-run-zh-dark.png, width: 960, height: 600}
+  light: {path: /assets/screenshots/script-first-run-zh-light.png, width: 960, height: 600}
+
+user-settings-zh:
+  dark: {path: /assets/screenshots/user-settings-zh-dark.png, width: 558, height: 532}
+  light: {path: /assets/screenshots/user-settings-zh-light.png, width: 558, height: 532}
+
+user-plugin-settings-zh:
+  dark: {path: /assets/screenshots/user-plugin-settings-zh-dark.png, width: 558, height: 532}
+  light: {path: /assets/screenshots/user-plugin-settings-zh-light.png, width: 558, height: 532}
+
+home-overview-en:
+  dark: {path: /assets/screenshots/home-overview-en-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/home-overview-en-dark@2x.png}
+  light: {path: /assets/screenshots/home-overview-en-light.png, width: 1436, height: 896, high_density: /assets/screenshots/home-overview-en-light@2x.png}
+
+script-first-run-en:
+  dark: {path: /assets/screenshots/script-first-run-en-dark.png, width: 960, height: 600}
+  light: {path: /assets/screenshots/script-first-run-en-light.png, width: 960, height: 600}
+
+user-settings-en:
+  dark: {path: /assets/screenshots/user-settings-en-dark.png, width: 574, height: 532}
+  light: {path: /assets/screenshots/user-settings-en-light.png, width: 574, height: 532}
+
+user-plugin-settings-en:
+  dark: {path: /assets/screenshots/user-plugin-settings-en-dark.png, width: 574, height: 532}
+  light: {path: /assets/screenshots/user-plugin-settings-en-light.png, width: 574, height: 532}
+
+user-large-file-settings-zh:
+  dark: {path: /assets/screenshots/user-large-file-settings-zh-dark.png, width: 558, height: 532}
+  light: {path: /assets/screenshots/user-large-file-settings-zh-light.png, width: 558, height: 532}
+
+user-large-file-settings-en:
+  dark: {path: /assets/screenshots/user-large-file-settings-en-dark.png, width: 574, height: 532}
+  light: {path: /assets/screenshots/user-large-file-settings-en-light.png, width: 574, height: 532}
+
+plugin-luau-ribbon-zh:
+  dark: {path: /assets/screenshots/plugin-luau-ribbon-zh-dark.png, width: 990, height: 163}
+  light: {path: /assets/screenshots/plugin-luau-ribbon-zh-light.png, width: 990, height: 163}
+
+plugin-luau-ribbon-en:
+  dark: {path: /assets/screenshots/plugin-luau-ribbon-en-dark.png, width: 990, height: 163}
+  light: {path: /assets/screenshots/plugin-luau-ribbon-en-light.png, width: 990, height: 163}
+
+diff-7zip-zh:
+  dark: {path: /assets/screenshots/diff-7zip-zh-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/diff-7zip-zh-dark@2x.png}
+  light: {path: /assets/screenshots/diff-7zip-zh-light.png, width: 1436, height: 896, high_density: /assets/screenshots/diff-7zip-zh-light@2x.png}
+
+diff-7zip-en:
+  dark: {path: /assets/screenshots/diff-7zip-en-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/diff-7zip-en-dark@2x.png}
+  light: {path: /assets/screenshots/diff-7zip-en-light.png, width: 1436, height: 896, high_density: /assets/screenshots/diff-7zip-en-light@2x.png}
+
+script-project-debug-zh:
+  dark: {path: /assets/screenshots/script-project-debug-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-project-debug-zh-light.png, width: 1436, height: 896}
+
+script-project-debug-en:
+  dark: {path: /assets/screenshots/script-project-debug-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-project-debug-en-light.png, width: 1436, height: 896}
+
+script-project-symbols-zh:
+  dark: {path: /assets/screenshots/script-project-symbols-zh-dark.png, width: 348, height: 390}
+  light: {path: /assets/screenshots/script-project-symbols-zh-light.png, width: 348, height: 386}
+
+script-project-symbols-en:
+  dark: {path: /assets/screenshots/script-project-symbols-en-dark.png, width: 371, height: 385}
+  light: {path: /assets/screenshots/script-project-symbols-en-light.png, width: 371, height: 381}
+
+plugin-native-device-zh:
+  dark: {path: /assets/screenshots/plugin-native-device-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/plugin-native-device-zh-light.png, width: 1436, height: 896}
+
+plugin-native-device-en:
+  dark: {path: /assets/screenshots/plugin-native-device-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/plugin-native-device-en-light.png, width: 1436, height: 896}
+
+plugin-shared-memory-zh:
+  dark: {path: /assets/screenshots/plugin-shared-memory-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/plugin-shared-memory-zh-light.png, width: 1436, height: 896}
+
+plugin-shared-memory-en:
+  dark: {path: /assets/screenshots/plugin-shared-memory-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/plugin-shared-memory-en-light.png, width: 1436, height: 896}
+
+user-self-binary-zh:
+  dark: {path: /assets/screenshots/user-self-binary-zh-dark.png, width: 1436, height: 568, high_density: /assets/screenshots/user-self-binary-zh-dark@2x.png}
+  light: {path: /assets/screenshots/user-self-binary-zh-light.png, width: 1436, height: 568, high_density: /assets/screenshots/user-self-binary-zh-light@2x.png}
+
+user-self-binary-en:
+  dark: {path: /assets/screenshots/user-self-binary-en-dark.png, width: 1436, height: 568, high_density: /assets/screenshots/user-self-binary-en-dark@2x.png}
+  light: {path: /assets/screenshots/user-self-binary-en-light.png, width: 1436, height: 568, high_density: /assets/screenshots/user-self-binary-en-light@2x.png}
+
+user-self-find-zh:
+  dark: {path: /assets/screenshots/user-self-find-zh-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/user-self-find-zh-dark@2x.png}
+  light: {path: /assets/screenshots/user-self-find-zh-light.png, width: 1436, height: 896, high_density: /assets/screenshots/user-self-find-zh-light@2x.png}
+
+user-self-find-en:
+  dark: {path: /assets/screenshots/user-self-find-en-dark.png, width: 1436, height: 896, high_density: /assets/screenshots/user-self-find-en-dark@2x.png}
+  light: {path: /assets/screenshots/user-self-find-en-light.png, width: 1436, height: 896, high_density: /assets/screenshots/user-self-find-en-light@2x.png}
+
+script-elf-annotations-zh:
+  dark: {path: /assets/screenshots/script-elf-annotations-zh-dark.png, width: 1436, height: 570}
+  light: {path: /assets/screenshots/script-elf-annotations-zh-light.png, width: 1436, height: 570}
+
+script-elf-annotations-en:
+  dark: {path: /assets/screenshots/script-elf-annotations-en-dark.png, width: 1436, height: 570}
+  light: {path: /assets/screenshots/script-elf-annotations-en-light.png, width: 1436, height: 570}
+
+user-self-workspace-zh:
+  dark: {path: /assets/screenshots/user-self-workspace-zh-dark.png, width: 1436, height: 570}
+  light: {path: /assets/screenshots/user-self-workspace-zh-light.png, width: 1436, height: 570}
+
+user-self-workspace-en:
+  dark: {path: /assets/screenshots/user-self-workspace-en-dark.png, width: 1436, height: 570}
+  light: {path: /assets/screenshots/user-self-workspace-en-light.png, width: 1436, height: 570}
+
+user-about-zh:
+  dark: {path: /assets/screenshots/user-about-zh-dark.png, width: 800, height: 600}
+  light: {path: /assets/screenshots/user-about-zh-light.png, width: 800, height: 600}
+
+user-about-en:
+  dark: {path: /assets/screenshots/user-about-en-dark.png, width: 800, height: 600}
+  light: {path: /assets/screenshots/user-about-en-light.png, width: 800, height: 600}
+
+user-file-info-zh:
+  dark: {path: /assets/screenshots/user-file-info-zh-dark.png, width: 500, height: 450}
+  light: {path: /assets/screenshots/user-file-info-zh-light.png, width: 500, height: 450}
+
+user-file-info-en:
+  dark: {path: /assets/screenshots/user-file-info-en-dark.png, width: 500, height: 450}
+  light: {path: /assets/screenshots/user-file-info-en-light.png, width: 500, height: 450}
+
+user-range-selection-zh:
+  dark: {path: /assets/screenshots/user-range-selection-zh-dark.png, width: 1436, height: 575}
+  light: {path: /assets/screenshots/user-range-selection-zh-light.png, width: 1436, height: 575}
+
+user-range-selection-en:
+  dark: {path: /assets/screenshots/user-range-selection-en-dark.png, width: 1436, height: 575}
+  light: {path: /assets/screenshots/user-range-selection-en-light.png, width: 1436, height: 575}
+
+user-cloned-view-zh:
+  dark: {path: /assets/screenshots/user-cloned-view-zh-dark.png, width: 1436, height: 575}
+  light: {path: /assets/screenshots/user-cloned-view-zh-light.png, width: 1436, height: 575}
+
+user-cloned-view-en:
+  dark: {path: /assets/screenshots/user-cloned-view-en-dark.png, width: 1436, height: 575}
+  light: {path: /assets/screenshots/user-cloned-view-en-light.png, width: 1436, height: 575}
+
+script-read-elf-zh:
+  dark: {path: /assets/screenshots/script-read-elf-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-read-elf-zh-light.png, width: 1436, height: 896}
+
+script-read-elf-en:
+  dark: {path: /assets/screenshots/script-read-elf-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-read-elf-en-light.png, width: 1436, height: 896}
+
+script-edit-elf-zh:
+  dark: {path: /assets/screenshots/script-edit-elf-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-edit-elf-zh-light.png, width: 1436, height: 896}
+
+script-edit-elf-en:
+  dark: {path: /assets/screenshots/script-edit-elf-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-edit-elf-en-light.png, width: 1436, height: 896}
+
+script-qt-message-zh:
+  dark: {path: /assets/screenshots/script-qt-message-zh-dark.png, width: 239, height: 94}
+  light: {path: /assets/screenshots/script-qt-message-zh-light.png, width: 239, height: 96}
+
+script-qt-message-en:
+  dark: {path: /assets/screenshots/script-qt-message-en-dark.png, width: 236, height: 95}
+  light: {path: /assets/screenshots/script-qt-message-en-light.png, width: 236, height: 97}
+
+script-environment-zh:
+  dark: {path: /assets/screenshots/script-environment-zh-dark.png, width: 522, height: 532}
+  light: {path: /assets/screenshots/script-environment-zh-light.png, width: 522, height: 532}
+
+script-environment-en:
+  dark: {path: /assets/screenshots/script-environment-en-dark.png, width: 748, height: 532}
+  light: {path: /assets/screenshots/script-environment-en-light.png, width: 748, height: 532}
+
+script-background-zh:
+  dark: {path: /assets/screenshots/script-background-zh-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-background-zh-light.png, width: 1436, height: 896}
+
+script-background-en:
+  dark: {path: /assets/screenshots/script-background-en-dark.png, width: 1436, height: 896}
+  light: {path: /assets/screenshots/script-background-en-light.png, width: 1436, height: 896}
+
+script-headless-run-zh:
+  dark: {path: /assets/screenshots/script-headless-run-zh-dark.png, width: 865, height: 150}
+  light: {path: /assets/screenshots/script-headless-run-zh-light.png, width: 865, height: 150}
+
+script-headless-run-en:
+  dark: {path: /assets/screenshots/script-headless-run-en-dark.png, width: 865, height: 150}
+  light: {path: /assets/screenshots/script-headless-run-en-light.png, width: 865, height: 150}
+
+user-log-levels-zh:
+  dark: {path: /assets/screenshots/user-log-levels-zh-dark.png, width: 1436, height: 232}
+  light: {path: /assets/screenshots/user-log-levels-zh-light.png, width: 1436, height: 232}
+
+user-log-levels-en:
+  dark: {path: /assets/screenshots/user-log-levels-en-dark.png, width: 1436, height: 232}
+  light: {path: /assets/screenshots/user-log-levels-en-light.png, width: 1436, height: 232}

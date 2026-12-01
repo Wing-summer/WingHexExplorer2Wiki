@@ -1,0 +1,27 @@
+---
+search: false
+---
+
+@use "sass:meta";
+@use "minimal-mistakes/skins/winghex-light" as skin;
+
+@include meta.load-css("minimal-mistakes", $with: meta.module-variables("skin"));
+@include meta.load-css("winghex-theme-controls");
+
+:root {
+  color-scheme: light;
+  --site-section-rule: #c9d7da;
+  --site-inline-background: #e8eff1;
+  --site-inline-text: #174650;
+  --site-section-banner-background: #e9f2f3;
+  --site-section-banner-text: #24434e;
+  --site-section-banner-pattern: rgba(44, 108, 126, 0.15);
+  --site-theme-hover: #d4e7eb;
+  --site-code-control: #315362;
+  --site-theme-focus: #106674;
+}
+
+.screenshot--dark,
+.site-theme-toggle__sun {
+  display: none;
+}

@@ -1,0 +1,32 @@
+{% assign tracks = site.data.navigation[page.sidebar.nav] %}
+{% assign previous = nil %}
+{% assign next = nil %}
+{% for track in tracks %}
+  {% for entry in track.children %}
+    {% if entry.url == page.url %}
+      {% unless forloop.first %}
+        {% assign previous_index = forloop.index0 | minus: 1 %}
+        {% assign previous = track.children[previous_index] %}
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign next = track.children[forloop.index] %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if previous or next %}
+<nav class="guide-pagination" aria-label="{% if page_locale == 'en-US' %}Chapter navigation{% else %}章节导航{% endif %}">
+  {% if previous %}
+    <a href="{{ previous.url | relative_url }}" rel="prev">
+      <small>{% if page_locale == 'en-US' %}Previous chapter{% else %}上一章{% endif %}</small>
+      {{ previous.title | escape }}
+    </a>
+  {% endif %}
+  {% if next %}
+    <a href="{{ next.url | relative_url }}" rel="next">
+      <small>{% if page_locale == 'en-US' %}Next chapter{% else %}下一章{% endif %}</small>
+      {{ next.title | escape }}
+    </a>
+  {% endif %}
+</nav>
+{% endif %}

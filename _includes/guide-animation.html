@@ -1,0 +1,14 @@
+{% assign themes = 'dark,light' | split: ',' %}
+{% for theme in themes %}
+{% assign frame = '/assets/screenshots/' | append: include.scene | append: '-demo-' | append: include.lang | append: '-' | append: theme %}
+{% assign animation = frame | append: '.gif' | relative_url %}
+<figure class="guide-animation screenshot--{{ theme }}">
+  <a href="{{ animation }}" style="--animation-width: {{ include.width }}px">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ frame | append: '.png' | relative_url }}">
+      <img src="{{ animation }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async"
+           alt="{{ include.alt | escape }}">
+    </picture>
+  </a>
+</figure>
+{% endfor %}

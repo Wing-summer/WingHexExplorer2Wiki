@@ -1,0 +1,6 @@
+releases: https://github.com/Wing-summer/WingHexExplorer2/releases
+mirror: https://gitee.com/wing-cloud/WingHexExplorer2/releases
+repository: https://github.com/Wing-summer/WingHexExplorer2
+source_ref: 9ec05746b2396e0e1dc37834d0426ebd787297e6
+sdk_repository: https://github.com/Wing-summer/WingHexExplorer2-SDK
+sdk_ref: 51f4f7a6e82b31b5d3165aa67658f43886e237f6
