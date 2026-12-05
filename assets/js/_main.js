@@ -87,24 +87,8 @@ $(document).ready(function () {
     "a[href$='.jpg'],a[href$='.jpeg'],a[href$='.JPG'],a[href$='.png'],a[href$='.gif'],a[href$='.webp']"
   ).has("> img").addClass("image-popup");
 
-  // Magnific-Popup options
-  $(".image-popup").magnificPopup({
-    // disableOn: function() {
-    //   if( $(window).width() < 500 ) {
-    //     return false;
-    //   }
-    //   return true;
-    // },
+  var imagePopupOptions = {
     type: "image",
-    tLoading: "Loading image #%curr%...",
-    gallery: {
-      enabled: true,
-      navigateByImgClick: true,
-      preload: [0, 1], // Will preload 0 - before current, and 1 after the current image
-    },
-    image: {
-      tError: '<a href="%url%">Image #%curr%</a> could not be loaded.',
-    },
     removalDelay: 500, // Delay in milliseconds before popup is removed
     // Class that is added to body when popup is open.
     // make it unique to apply your CSS animations just to this exact popup
@@ -120,6 +104,10 @@ $(document).ready(function () {
     },
     closeOnContentClick: true,
     midClick: true, // allow opening popup on middle mouse click. Always set it to true if you don't provide alternative source.
+  };
+
+  $(".image-popup").each(function () {
+    $(this).magnificPopup(imagePopupOptions);
   });
 
   // Add anchors for headings

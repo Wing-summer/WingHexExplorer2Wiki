@@ -31,6 +31,22 @@
   height: 1.1rem;
 }
 
+.mfp-image-holder .mfp-close {
+  right: 0;
+  width: 44px;
+  padding: 0;
+  text-align: center;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+}
+
 .home-page .page__hero--overlay::after,
 .section-page .page__hero--overlay::after {
   content: none;
