@@ -1,0 +1,498 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>WingHexExplorer2 — Open-Source Hex Explorer for Binary Analysis</title>
+<meta name="description" content="WingHexExplorer2 is an open-source desktop explorer for inspecting, comparing, editing, and automating work on binary data.">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/">
+  <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="WingHexExplorer2 — Open-Source Hex Explorer for Binary Analysis">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/en/">
+
+
+  <meta property="og:description" content="WingHexExplorer2 is an open-source desktop explorer for inspecting, comparing, editing, and automating work on binary data.">
+
+
+
+  <meta property="og:image" content="https://winghexexplorer2-10p3s478.maozi.io/assets/images/home-header-en.jpg">
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/en/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--splash home-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/en/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/en/">
+          WingHexExplorer2
+          <span class="site-subtitle">Hex and binary explorer</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/en/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Blog (中文)</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/docs/"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/about/"
+                
+                
+              >About</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/" lang="zh-CN" hreflang="zh-CN" data-site-language="zh">中文</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="Switch to light theme"
+                data-label-dark="Switch to dark theme">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style="background-color: #22272d; background-image: linear-gradient(to bottom, rgba(30, 34, 39, 0.96) 0%, rgba(30, 34, 39, 0.88) 50%, rgba(30, 34, 39, 0.52) 100%), url('/assets/images/home-header-en.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          WingHexExplorer2
+
+        
+        <br><small>Hex and Binary Explorer</small>
+      </h1>
+      
+        <p class="page__lead">Inspect and edit raw bytes, compare file revisions, and automate format analysis with Luau.
+</p>
+      
+      
+
+
+      
+        <p>
+        
+          
+          <a href="https://github.com/Wing-summer/WingHexExplorer2/releases" class="btn btn--light-outline btn--large">Download a release</a>
+        
+          
+          <a href="/en/docs/" class="btn btn--light-outline btn--large">Documentation</a>
+        
+        </p>
+      
+    </div>
+  
+  
+</div>
+
+
+
+<div id="main" role="main">
+  <article class="splash" itemscope itemtype="https://schema.org/CreativeWork" lang="en-US">
+    <meta itemprop="headline" content="WingHexExplorer2">
+    <meta itemprop="description" content="Inspect and edit raw bytes, compare file revisions, and automate format analysis with Luau.">
+    
+    
+
+    <section class="page__content" itemprop="text">
+      <section class="home-feature">
+<h2>Hex inspection and editing</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/home-overview-en-dark@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/home-overview-en-dark.png" srcset="/assets/screenshots/home-overview-en-dark.png 1x, /assets/screenshots/home-overview-en-dark@2x.png 2x" width="1436" height="896" alt="PE file with an annotated hex view, numeric inspector, search results, and Luau console" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/home-overview-en-light@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/home-overview-en-light.png" srcset="/assets/screenshots/home-overview-en-light.png 1x, /assets/screenshots/home-overview-en-light@2x.png 2x" width="1436" height="896" alt="PE file with an annotated hex view, numeric inspector, search results, and Luau console" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>Open files or devices from the Ribbon and inspect or edit their bytes directly. The 64-bit build supports <strong>terabyte-scale files</strong>.</p>
+<ul>
+<li><strong>Inspect and decode.</strong> Zoom with Ctrl + mouse wheel, toggle the header, address, or decoded-text column, and inspect common integer and floating-point types live.</li>
+<li><strong>Find and verify.</strong> Search for byte patterns or strings and calculate checksums for the document or selected bytes.</li>
+<li><strong>Edit and select.</strong> Overwrite, insert, or export bytes. Use Shift to add a range, Alt to subtract, and Ctrl to replace the selection.</li>
+</ul>
+<p class="home-feature__links"><a href="/docs/en/user/interface/">Browse and decode</a> · <a href="/docs/en/user/search-and-compare/">Find and verify</a> · <a href="/docs/en/user/selections/">Multiple selections</a> · <a href="/docs/en/user/large-files/">Very large files</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>Annotations, workspaces, and layouts</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/user-self-workspace-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-self-workspace-en-dark.png" width="1436" height="570" alt="Workspace with annotated ELF fields and an EI_CLASS bookmark" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/user-self-workspace-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-self-workspace-en-light.png" width="1436" height="570" alt="Workspace with annotated ELF fields and an EI_CLASS bookmark" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<ul>
+<li><strong>Annotations and bookmarks.</strong> Add colors and comments to byte ranges, then bookmark key offsets. Save the workspace to restore those marks later.</li>
+<li><strong>Cloned views.</strong> Dock two views of one document side by side and navigate to different offsets. Both views share edits and undo history.</li>
+<li><strong>Custom layouts.</strong> Arrange dock panels, save or export layouts, and switch between them. The desktop app includes dark and light themes.</li>
+</ul>
+<p class="home-feature__links"><a href="/docs/en/user/workspaces/">Annotations and workspaces</a> · <a href="/docs/en/user/windows/">Clones and layouts</a> · <a href="/docs/en/user/settings/">Theme settings</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>Binary comparison</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/diff-7zip-en-dark@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/diff-7zip-en-dark.png" srcset="/assets/screenshots/diff-7zip-en-dark.png 1x, /assets/screenshots/diff-7zip-en-dark@2x.png 2x" width="1436" height="896" alt="The 7-Zip 21.07 and 22.01 TAR archives side by side with the difference list below" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/diff-7zip-en-light@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/diff-7zip-en-light.png" srcset="/assets/screenshots/diff-7zip-en-light.png 1x, /assets/screenshots/diff-7zip-en-light@2x.png 2x" width="1436" height="896" alt="The 7-Zip 21.07 and 22.01 TAR archives side by side with the difference list below" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>Compare binary files side by side. Select a difference to jump to the corresponding bytes and inspect replacements, insertions, or deletions.</p>
+<p class="home-feature__links"><a href="/docs/en/user/binary-comparison/">Compare files</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>Luau scripting</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-en-dark.png" width="1436" height="896" alt="The luau-project tree, a breakpoint in main.luau, local variables, and the call stack" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-en-light.png" width="1436" height="896" alt="The luau-project tree, a breakpoint in main.luau, local variables, and the call stack" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>Use Luau for batch analysis of binary data. The built-in script editor combines a language server, completion, definition navigation, source formatting, and breakpoint debugging. Inspect live variables and call stacks alongside the API symbol table.</p>
+<p class="home-feature__links"><a href="/docs/en/scripting/debug-and-run/">Run and debug</a> · <a href="/docs/en/scripting/projects/">Example project</a></p>
+<div class="home-feature__detail">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-project-symbols-en-dark.png" style="--screenshot-source-width: 371px">
+    <img src="/assets/screenshots/script-project-symbols-en-dark.png" width="371" height="385" alt="The symbol table expands @s/bundle to show module functions and declarations" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-project-symbols-en-light.png" style="--screenshot-source-width: 371px">
+    <img src="/assets/screenshots/script-project-symbols-en-light.png" width="371" height="381" alt="The symbol table expands @s/bundle to show module functions and declarations" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>Plugins and devices</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/plugin-native-device-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/plugin-native-device-en-dark.png" width="1436" height="896" alt="A shared-memory document shows the bytes for WingSummer with the TestPlugin context submenu open" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/plugin-native-device-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/plugin-native-device-en-light.png" width="1436" height="896" alt="A shared-memory document shows the bytes for WingSummer with the TestPlugin context submenu open" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>Native and Luau plugins can extend the Ribbon, context menus, and dock panels. The C++ SDK supports component registration and function bindings for Luau. Device plugins expose sources such as shared memory in the hex view.</p>
+<p class="home-feature__links"><a href="/docs/en/plugins/environment/">Plugin development</a> · <a href="/docs/en/plugins/devices/">Device interface</a></p>
+</div>
+</section>
+
+<h2 id="downloads-and-source">Downloads and source</h2>
+
+<p>The application is licensed under AGPL-3.0. The C++ plugin SDK uses the BSD 3-Clause license.</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/releases">Releases</a> · <a href="https://gitee.com/wing-cloud/WingHexExplorer2/releases">Gitee mirror</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2">Source</a> · <a href="/posts/">Technical blog in Chinese</a></p>
+
+    </section>
+  </article>
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

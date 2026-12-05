@@ -1,0 +1,511 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Edit and Save - WingHexExplorer2</title>
+<meta name="description" content="Inspect the data">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/user/edit-and-save/">
+  <link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/user/edit-and-save/">
+  <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="Edit and Save">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/docs/en/user/edit-and-save/">
+
+
+  <meta property="og:description" content="Inspect the data">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T10:28:48+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/user/edit-and-save/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single guide-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/en/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/en/">
+          WingHexExplorer2
+          <span class="site-subtitle">Hex and binary explorer</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/en/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Blog (中文)</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/docs/"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/about/"
+                
+                
+              >About</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/docs/zh/user/edit-and-save/" lang="zh-CN" hreflang="zh-CN" data-site-language="zh">中文</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="Switch to light theme"
+                data-label-dark="Switch to dark theme">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+
+<nav class="nav__list guide-sidebar">
+  
+    <a class="guide-sidebar__index" href="/en/docs/">Documentation</a>
+  
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">User guide</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/user/installation/">Installation</a></li>
+            
+              <li><a href="/docs/en/user/quick-start/">Quick Start</a></li>
+            
+              <li><a href="/docs/en/user/interface/">Editor Interface</a></li>
+            
+              <li><a href="/docs/en/user/file-operations/">File Operations</a></li>
+            
+              <li><a href="/docs/en/user/edit-and-save/" aria-current="page">Edit and Save</a></li>
+            
+              <li><a href="/docs/en/user/selections/">Cursor and Selections</a></li>
+            
+              <li><a href="/docs/en/user/search-and-compare/">Find and Jump</a></li>
+            
+              <li><a href="/docs/en/user/binary-comparison/">Binary Comparison</a></li>
+            
+              <li><a href="/docs/en/user/workspaces/">Bookmarks and Workspaces</a></li>
+            
+              <li><a href="/docs/en/user/windows/">Views and Layouts</a></li>
+            
+              <li><a href="/docs/en/user/large-files/">Very Large Files</a></li>
+            
+              <li><a href="/docs/en/user/plugins/">Manage Plugins</a></li>
+            
+              <li><a href="/docs/en/user/settings/">Application Settings</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Scripting</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/scripting/quick-start/">First Luau Script</a></li>
+            
+              <li><a href="/docs/en/scripting/editor/">Script Editor</a></li>
+            
+              <li><a href="/docs/en/scripting/settings-and-format/">Script Settings and Formatting</a></li>
+            
+              <li><a href="/docs/en/scripting/modules/">Luau Modules</a></li>
+            
+              <li><a href="/docs/en/scripting/reader/">Read Documents</a></li>
+            
+              <li><a href="/docs/en/scripting/ctl/">Write and Undo</a></li>
+            
+              <li><a href="/docs/en/scripting/documents/">Analyze Binary Files</a></li>
+            
+              <li><a href="/docs/en/scripting/ui-and-utilities/">Script UI and Utilities</a></li>
+            
+              <li><a href="/docs/en/scripting/debug-and-run/">Run and Debug</a></li>
+            
+              <li><a href="/docs/en/scripting/projects/">Script Projects and Packages</a></li>
+            
+              <li><a href="/docs/en/scripting/headless/">Headless Scripts</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Plugin development</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/plugins/environment/">Plugin Development Setup</a></li>
+            
+              <li><a href="/docs/en/plugins/cpp/">C++ Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/luau/">Luau Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/lifecycle-and-api/">Plugin Lifecycle</a></li>
+            
+              <li><a href="/docs/en/plugins/devices/">Device Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/debugging/">Plugin Debugging</a></li>
+            
+              <li><a href="/docs/en/plugins/distribution/">Distribute Plugins</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork" lang="en-US">
+    <meta itemprop="headline" content="Edit and Save">
+    <meta itemprop="description" content="Inspect the data">
+    <meta itemprop="datePublished" content="2026-12-05T10:28:48+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/user/edit-and-save/" itemprop="url">Edit and Save
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#inspect-the-data">Inspect the data</a></li><li><a href="#choose-an-edit-mode">Choose an edit mode</a></li><li><a href="#save-and-verify">Save and verify</a></li><li><a href="#practice-overwrite-and-insert-on-exported-bytes">Practice overwrite and insert on exported bytes</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="inspect-the-data">Inspect the data</h2>
+
+<p>Open a writable copy. The address column shows each row’s starting offset. A two-digit hex value represents one byte, and the decoded text column interprets bytes with the selected encoding. Use the numeric panel to inspect values under the cursor. Check byte order when interpreting multiple bytes as an integer. Changing display encoding leaves the underlying bytes intact.</p>
+
+<h2 id="choose-an-edit-mode">Choose an edit mode</h2>
+
+<ol>
+  <li>Use overwrite mode to keep file length fixed. After modifying a fixed-size field, verify the file size and offsets of later fields.</li>
+  <li>Before inserting or deleting bytes, confirm that the file format permits a length change. Offsets after the edit will shift.</li>
+  <li><strong>Edit → Copy hex</strong> copies readable hex text. Use <strong>Paste hex</strong> to enter a known byte sequence elsewhere, then check the resulting range.</li>
+  <li>Choose <strong>Edit → Clone</strong> to open a second view of the same document. Jump to the header in one view and the data in the other. Both views show the same document content.</li>
+</ol>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-edit-elf-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-edit-elf-en-dark.png" width="1436" height="896" alt="Exported ELF file signature alongside the overwrite result in the console" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Overwrite the first byte in the four-byte export, then verify the byte and the file length</figcaption>
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-edit-elf-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-edit-elf-en-light.png" width="1436" height="896" alt="Exported ELF file signature alongside the overwrite result in the console" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Overwrite the first byte in the four-byte export, then verify the byte and the file length</figcaption>
+</figure>
+
+<h2 id="save-and-verify">Save and verify</h2>
+
+<ul>
+  <li><strong>Save</strong> writes the current document. Use <strong>Save as</strong> to preserve the original sample, then reopen the output and check its bytes.</li>
+  <li><strong>Save selection</strong> exports the selected bytes. Check that the output length matches the selection when preparing a minimal sample.</li>
+  <li>When editing several files, choose <strong>Save all</strong> and review the result. Files whose saves failed or were cancelled stay open so you can inspect the details and retry.</li>
+</ul>
+
+<h2 id="practice-overwrite-and-insert-on-exported-bytes">Practice overwrite and insert on exported bytes</h2>
+
+<p>Select the first four bytes from <a href="/docs/en/user/quick-start/">the WingHexExplorer2 ELF header</a>. Use <strong>Save selection</strong> to export <code class="language-plaintext highlighter-rouge">elf-signature.bin</code> and make two working copies.</p>
+
+<ul>
+  <li>Overwrite offset <code class="language-plaintext highlighter-rouge">0x00</code> with <code class="language-plaintext highlighter-rouge">FF</code>. The bytes become <code class="language-plaintext highlighter-rouge">FF 45 4C 46</code> and the length stays at four bytes.</li>
+  <li>Insert <code class="language-plaintext highlighter-rouge">FF</code> at offset <code class="language-plaintext highlighter-rouge">0x00</code>. The bytes become <code class="language-plaintext highlighter-rouge">FF 7F 45 4C 46</code> and the length grows to five bytes.</li>
+</ul>
+
+<p>Undo each edit and check the first byte and file length. To keep a result, use <strong>Save As</strong> and reopen the output to verify it.</p>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T10:28:48+00:00">December 5, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+        
+
+
+
+
+<nav class="guide-pagination" aria-label="Chapter navigation">
+  
+    <a href="/docs/en/user/file-operations/" rel="prev">
+      <small>Previous chapter</small>
+      File Operations
+    </a>
+  
+  
+    <a href="/docs/en/user/selections/" rel="next">
+      <small>Next chapter</small>
+      Cursor and Selections
+    </a>
+  
+</nav>
+
+
+      
+    </div>
+
+    
+    
+    <div class="article__license"><div class="license">
+        <p align="center">Licensed under <a itemprop="license" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Attribution-NonCommercial-ShareAlike 4.0 International</a>.
+          <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+            <img alt="Attribution-NonCommercial-ShareAlike 4.0 International" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png">
+          </a>
+        </p>
+      </div>
+    </div>
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

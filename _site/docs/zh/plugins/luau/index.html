@@ -1,0 +1,517 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Luau 插件 - WingHexExplorer2</title>
+<meta name="description" content="运行普通插件">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/plugins/luau/">
+  <link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/plugins/luau/">
+  <meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="Luau 插件">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/plugins/luau/">
+
+
+  <meta property="og:description" content="运行普通插件">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T10:28:48+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/plugins/luau/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single guide-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">转到主导航栏</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">转到内容</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">转到底部</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/">
+          WingHexExplorer2
+          <span class="site-subtitle">羽云十六进制浏览器2</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >主页</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >博客</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/docs/"
+                
+                
+              >文档</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/about/"
+                
+                
+              >关于</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/docs/en/plugins/luau/" lang="en-US" hreflang="en-US" data-site-language="en">English</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="切换到浅色主题"
+                data-label-dark="切换到深色主题">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">切换菜单</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+
+<nav class="nav__list guide-sidebar">
+  
+    <a class="guide-sidebar__index" href="/docs/">文档目录</a>
+  
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">切换菜单</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">用户手册</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/user/installation/">安装与启动</a></li>
+            
+              <li><a href="/docs/zh/user/quick-start/">快速入门</a></li>
+            
+              <li><a href="/docs/zh/user/interface/">编辑器界面</a></li>
+            
+              <li><a href="/docs/zh/user/file-operations/">文件操作</a></li>
+            
+              <li><a href="/docs/zh/user/edit-and-save/">编辑与保存</a></li>
+            
+              <li><a href="/docs/zh/user/selections/">光标与选区</a></li>
+            
+              <li><a href="/docs/zh/user/search-and-compare/">查找与跳转</a></li>
+            
+              <li><a href="/docs/zh/user/binary-comparison/">二进制比较</a></li>
+            
+              <li><a href="/docs/zh/user/workspaces/">书签与工作区</a></li>
+            
+              <li><a href="/docs/zh/user/windows/">视图与布局</a></li>
+            
+              <li><a href="/docs/zh/user/large-files/">超大文件编辑</a></li>
+            
+              <li><a href="/docs/zh/user/plugins/">插件管理</a></li>
+            
+              <li><a href="/docs/zh/user/settings/">应用设置</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">脚本开发</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/scripting/quick-start/">第一个 Luau 脚本</a></li>
+            
+              <li><a href="/docs/zh/scripting/editor/">脚本编辑器</a></li>
+            
+              <li><a href="/docs/zh/scripting/settings-and-format/">脚本设置与格式化</a></li>
+            
+              <li><a href="/docs/zh/scripting/modules/">Luau 模块</a></li>
+            
+              <li><a href="/docs/zh/scripting/reader/">读取文档</a></li>
+            
+              <li><a href="/docs/zh/scripting/ctl/">写入与撤销</a></li>
+            
+              <li><a href="/docs/zh/scripting/documents/">分析二进制文件</a></li>
+            
+              <li><a href="/docs/zh/scripting/ui-and-utilities/">脚本界面与工具</a></li>
+            
+              <li><a href="/docs/zh/scripting/debug-and-run/">运行与调试</a></li>
+            
+              <li><a href="/docs/zh/scripting/projects/">脚本项目与打包</a></li>
+            
+              <li><a href="/docs/zh/scripting/headless/">无头脚本</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">插件开发</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/plugins/environment/">插件开发环境</a></li>
+            
+              <li><a href="/docs/zh/plugins/cpp/">C++ 插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/luau/" aria-current="page">Luau 插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/lifecycle-and-api/">插件生命周期</a></li>
+            
+              <li><a href="/docs/zh/plugins/devices/">设备插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/debugging/">插件调试</a></li>
+            
+              <li><a href="/docs/zh/plugins/distribution/">插件发布</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork" lang="zh-CN">
+    <meta itemprop="headline" content="Luau 插件">
+    <meta itemprop="description" content="运行普通插件">
+    <meta itemprop="datePublished" content="2026-12-05T10:28:48+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/plugins/luau/" itemprop="url">Luau 插件
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> 目录</h4></header>
+              <ul class="toc__menu"><li><a href="#运行普通插件">运行普通插件</a></li><li><a href="#理解入口和打包">理解入口和打包</a></li><li><a href="#把服务测试与按钮测试分开">把服务测试与按钮测试分开</a></li><li><a href="#用两个输入核对服务返回值">用两个输入核对服务返回值</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="运行普通插件">运行普通插件</h2>
+
+<ol>
+  <li>从发行源码复制整个 <code class="language-plaintext highlighter-rouge">examples/plugins/hello/</code> 目录。通过完整编辑器进入脚本编辑器，打开 <code class="language-plaintext highlighter-rouge">hello.wluaproj</code>。检查该项目的类型和 <code class="language-plaintext highlighter-rouge">main.luau</code> 入口。 <a href="https://github.com/Wing-summer/WingHexExplorer2/tree/9ec05746b2396e0e1dc37834d0426ebd787297e6/examples/plugins/hello">Luau 插件示例</a></li>
+  <li>选择 <strong>调试器 → 运行</strong>。切回主窗口，应出现 <strong>Byte inspector</strong> 标签页。点击 <strong>Inspect bytes</strong>，按钮文字应变为 <code class="language-plaintext highlighter-rouge">3 bytes, 1 NUL</code>。</li>
+  <li>要检查回调，先停止开发插件，再在 <code class="language-plaintext highlighter-rouge">init</code> 或点击处理函数设置断点，执行 <strong>调试</strong>。处理函数中的局部信息可以用单步和变量视图查看。</li>
+  <li>关闭项目卸载开发插件。确认相应 UI 随之消失。若项目处理过宿主服务调用，按提示确认卸载。</li>
+</ol>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/plugin-luau-ribbon-zh-dark.png" style="--screenshot-source-width: 990px">
+    <img src="/assets/screenshots/plugin-luau-ribbon-zh-dark.png" width="990" height="163" alt="开发中的 Luau 插件在主窗口注册了 Byte inspector 工具页" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>运行示例并点击工具按钮后，功能区显示统计结果</figcaption>
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/plugin-luau-ribbon-zh-light.png" style="--screenshot-source-width: 990px">
+    <img src="/assets/screenshots/plugin-luau-ribbon-zh-light.png" width="990" height="163" alt="开发中的 Luau 插件在主窗口注册了 Byte inspector 工具页" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>运行示例并点击工具按钮后，功能区显示统计结果</figcaption>
+</figure>
+
+<h2 id="理解入口和打包">理解入口和打包</h2>
+
+<p><code class="language-plaintext highlighter-rouge">require("@b/plugin")</code> 提供当前插件环境的 API，入口返回插件实例。名称和说明由回调提供；<code class="language-plaintext highlighter-rouge">init</code> 返回是否初始化成功，宿主随后收集并注册工具、事件和其他接口。该模块在普通脚本中不可用。</p>
+
+<p>从源码根目录运行：</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>WingHexExplorer2 <span class="nt">--package</span> examples/plugins/hello/hello.wluaproj <span class="nt">-o</span> hello.wingplg
+</code></pre></div></div>
+
+<p>确认生成 <code class="language-plaintext highlighter-rouge">.wingplg</code> 后再进行安装验证。分发时按照宿主规则配置证书，保护私钥，并在匹配发行版中检查签名和加载结果。打包错误与加载错误分别查看构建输出及宿主日志。 <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/docs/luau-plugins.md">Luau 插件接口</a></p>
+
+<h2 id="把服务测试与按钮测试分开">把服务测试与按钮测试分开</h2>
+
+<p>普通插件可以在没有点击工具栏的情况下收到服务调用。完成加载并保留项目运行状态，在宿主控制台执行下面的示例。返回的表应包含 <code class="language-plaintext highlighter-rouge">length = 3</code>、<code class="language-plaintext highlighter-rouge">zeros = 1</code> 和 <code class="language-plaintext highlighter-rouge">printable = 2</code>。如果按钮成功而服务调用失败，核对插件清单中的 ID 与导出的服务名称。两条调用路径在<a href="/posts/plugin-calls/">插件原理</a>中有图解。</p>
+
+<div class="language-lua highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">local</span> <span class="n">qt</span> <span class="o">=</span> <span class="nb">require</span><span class="p">(</span><span class="s2">"@b/qt"</span><span class="p">)</span>
+<span class="kd">local</span> <span class="n">ok</span><span class="p">,</span> <span class="n">result</span> <span class="o">=</span> <span class="n">service</span><span class="p">.</span><span class="n">invoke_service</span><span class="p">(</span>
+    <span class="s2">"LuauByteInspector"</span><span class="p">,</span> <span class="s2">"byte_summary"</span><span class="p">,</span>
+    <span class="n">qt</span><span class="p">.</span><span class="n">QMetaType</span><span class="p">.</span><span class="n">new</span><span class="p">(</span><span class="n">qt</span><span class="p">.</span><span class="n">QMetaType</span><span class="p">.</span><span class="n">Type</span><span class="p">.</span><span class="n">QVariant</span><span class="p">),</span> <span class="p">{</span><span class="s2">"A</span><span class="se">\0</span><span class="s2">B"</span><span class="p">})</span>
+<span class="nb">assert</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h2 id="用两个输入核对服务返回值">用两个输入核对服务返回值</h2>
+
+<p>在普通插件加载后保留服务调用中的插件 ID 和 <code class="language-plaintext highlighter-rouge">QVariant</code> 返回类型。先传 <code class="language-plaintext highlighter-rouge">"A\0B"</code>，再把唯一参数改成 <code class="language-plaintext highlighter-rouge">"AB"</code>。第二次应得到 <code class="language-plaintext highlighter-rouge">length=2</code>、<code class="language-plaintext highlighter-rouge">zeros=0</code>、<code class="language-plaintext highlighter-rouge">printable=2</code>。按钮使用的是固定的三字节输入，切换控制台参数不会改变按钮的统计。</p>
+
+<p>接下来把服务名暂改为不存在的名称，确认失败可由返回的成功标志识别。恢复名称后在 <code class="language-plaintext highlighter-rouge">main.luau</code> 的导出函数内设断点，重新启动调试，再从宿主控制台调用。分别查看调用方信息、<code class="language-plaintext highlighter-rouge">bytes</code> 和返回表。最后停止开发项目，再检查功能区入口是否消失。</p>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> 更新时间:</strong> <time class="dt-published" datetime="2026-12-05T10:28:48+00:00">December 5, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+        
+
+
+
+
+<nav class="guide-pagination" aria-label="章节导航">
+  
+    <a href="/docs/zh/plugins/cpp/" rel="prev">
+      <small>上一章</small>
+      C++ 插件
+    </a>
+  
+  
+    <a href="/docs/zh/plugins/lifecycle-and-api/" rel="next">
+      <small>下一章</small>
+      插件生命周期
+    </a>
+  
+</nav>
+
+
+      
+    </div>
+
+    
+    
+    <div class="article__license"><div class="license">
+        <p align="center">本文遵守 <a itemprop="license" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Attribution-NonCommercial-ShareAlike 4.0 International</a> 许可协议。
+          <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+            <img alt="Attribution-NonCommercial-ShareAlike 4.0 International" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png">
+          </a>
+        </p>
+      </div>
+    </div>
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>关注:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. 技术来自于 <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

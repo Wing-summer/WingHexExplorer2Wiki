@@ -1,0 +1,508 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>WingHexExplorer2 — 开源十六进制浏览器与二进制分析工具</title>
+<meta name="description" content="羽云十六进制浏览器2是用于查看、比较、编辑和自动化分析二进制数据的开源桌面工具。">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/">
+  <link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/en/">
+  <meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="WingHexExplorer2 — 开源十六进制浏览器与二进制分析工具">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/">
+
+
+  <meta property="og:description" content="羽云十六进制浏览器2是用于查看、比较、编辑和自动化分析二进制数据的开源桌面工具。">
+
+
+
+  <meta property="og:image" content="https://winghexexplorer2-10p3s478.maozi.io/assets/images/home-header-zh.jpg">
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/">
+
+
+
+
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+    "name": "寂静的羽夏",
+    "url": "https://winghexexplorer2-10p3s478.maozi.io/"
+}
+</script>
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js" data-english-entry="/en/"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--splash home-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">转到主导航栏</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">转到内容</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">转到底部</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/">
+          WingHexExplorer2
+          <span class="site-subtitle">羽云十六进制浏览器2</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >主页</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >博客</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/docs/"
+                
+                
+              >文档</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/about/"
+                
+                
+              >关于</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/en/" lang="en-US" hreflang="en-US" data-site-language="en">English</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="切换到浅色主题"
+                data-label-dark="切换到深色主题">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">切换菜单</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay"
+  style="background-color: #22272d; background-image: linear-gradient(to bottom, rgba(30, 34, 39, 0.96) 0%, rgba(30, 34, 39, 0.88) 50%, rgba(30, 34, 39, 0.52) 100%), url('/assets/images/home-header-zh.jpg');"
+>
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          WingHexExplorer2
+
+        
+        <br><small>羽云十六进制浏览器2</small>
+      </h1>
+      
+        <p class="page__lead">查看和编辑原始字节，比较文件版本，用 Luau 解析结构并自动化分析。
+</p>
+      
+      
+
+
+      
+        <p>
+        
+          
+          <a href="https://github.com/Wing-summer/WingHexExplorer2/releases" class="btn btn--light-outline btn--large">下载发行版</a>
+        
+          
+          <a href="/docs/" class="btn btn--light-outline btn--large">查看文档</a>
+        
+        </p>
+      
+    </div>
+  
+  
+</div>
+
+
+
+<div id="main" role="main">
+  <article class="splash" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="WingHexExplorer2">
+    <meta itemprop="description" content="查看和编辑原始字节，比较文件版本，用 Luau 解析结构并自动化分析。">
+    
+    
+
+    <section class="page__content" itemprop="text">
+      <section class="home-feature">
+<h2>十六进制浏览与编辑</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/home-overview-zh-dark@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/home-overview-zh-dark.png" srcset="/assets/screenshots/home-overview-zh-dark.png 1x, /assets/screenshots/home-overview-zh-dark@2x.png 2x" width="1436" height="896" alt="PE 文件的十六进制视图、数值面板、搜索结果和 Luau 控制台" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/home-overview-zh-light@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/home-overview-zh-light.png" srcset="/assets/screenshots/home-overview-zh-light.png 1x, /assets/screenshots/home-overview-zh-light@2x.png 2x" width="1436" height="896" alt="PE 文件的十六进制视图、数值面板、搜索结果和 Luau 控制台" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>在 Ribbon 功能区打开文件或设备，直接查看和编辑十六进制字节。64 位版本支持打开 <strong>TB 级超大文件</strong>。</p>
+<ul>
+<li><strong>浏览和解码。</strong> 用 Ctrl + 滚轮缩放十六进制视图，按需隐藏表头、地址列或解码列。数值面板实时解释整数、浮点数等常见类型。</li>
+<li><strong>定位和校验。</strong> 快速查找字节模式或字符串，对整份文件或选定字节计算校验和。</li>
+<li><strong>编辑与选区。</strong> 支持覆写、插入及导出。用 Shift 添加选区、Alt 裁剪、Ctrl 替换选区。</li>
+</ul>
+<p class="home-feature__links"><a href="/docs/zh/user/interface/">浏览与解码</a> · <a href="/docs/zh/user/search-and-compare/">查找与校验</a> · <a href="/docs/zh/user/selections/">多选区</a> · <a href="/docs/zh/user/large-files/">超大文件</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>标注、工作区与布局</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/user-self-workspace-zh-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-self-workspace-zh-dark.png" width="1436" height="570" alt="标有 ELF 字段的工作区和 EI_CLASS 书签" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/user-self-workspace-zh-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-self-workspace-zh-light.png" width="1436" height="570" alt="标有 ELF 字段的工作区和 EI_CLASS 书签" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<ul>
+<li><strong>标注与书签。</strong> 为字节范围添加颜色和备注，为关键偏移添加书签。保存为工作区文件后可恢复这些分析记录。</li>
+<li><strong>克隆编辑。</strong> 将同一文件的视图并排停靠，分别定位到文件头和数据区。两个视图共享修改和撤销记录。</li>
+<li><strong>自定义布局。</strong> 自由排列停靠面板，保存、导出和切换常用布局。应用内可切换深色与浅色主题。</li>
+</ul>
+<p class="home-feature__links"><a href="/docs/zh/user/workspaces/">标注和工作区</a> · <a href="/docs/zh/user/windows/">克隆与布局</a> · <a href="/docs/zh/user/settings/">主题设置</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>二进制比较</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/diff-7zip-zh-dark@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/diff-7zip-zh-dark.png" srcset="/assets/screenshots/diff-7zip-zh-dark.png 1x, /assets/screenshots/diff-7zip-zh-dark@2x.png 2x" width="1436" height="896" alt="7-Zip 21.07 与 22.01 的 TAR 包并排显示，下方列出差异区间" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot software-screenshot--high-density">
+  <a href="/assets/screenshots/diff-7zip-zh-light@2x.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/diff-7zip-zh-light.png" srcset="/assets/screenshots/diff-7zip-zh-light.png 1x, /assets/screenshots/diff-7zip-zh-light@2x.png 2x" width="1436" height="896" alt="7-Zip 21.07 与 22.01 的 TAR 包并排显示，下方列出差异区间" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>并排比较二进制文件。选中差异即可跳到对应字节，分别查看替换、插入和删除。</p>
+<p class="home-feature__links"><a href="/docs/zh/user/binary-comparison/">比较文件</a></p>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>Luau 脚本</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-zh-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-zh-dark.png" width="1436" height="896" alt="luau-project 项目树、main.luau 中的断点、局部变量与调用栈" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-zh-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-zh-light.png" width="1436" height="896" alt="luau-project 项目树、main.luau 中的断点、局部变量与调用栈" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>用 Luau 批量分析二进制数据。内置脚本编辑器提供语言服务器、代码补全、跳转到定义、源码格式化和断点调试。通过变量、调用栈和符号表查看运行状态与接口定义。</p>
+<p class="home-feature__links"><a href="/docs/zh/scripting/debug-and-run/">运行与调试</a> · <a href="/docs/zh/scripting/projects/">示例项目</a></p>
+<div class="home-feature__detail">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-project-symbols-zh-dark.png" style="--screenshot-source-width: 348px">
+    <img src="/assets/screenshots/script-project-symbols-zh-dark.png" width="348" height="390" alt="符号表展开 @s/bundle，显示模块函数及声明" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-project-symbols-zh-light.png" style="--screenshot-source-width: 348px">
+    <img src="/assets/screenshots/script-project-symbols-zh-light.png" width="348" height="386" alt="符号表展开 @s/bundle，显示模块函数及声明" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+</div>
+</section>
+
+<section class="home-feature">
+<h2>插件与设备</h2>
+<div class="home-feature__image">
+
+
+
+
+
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/plugin-native-device-zh-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/plugin-native-device-zh-dark.png" width="1436" height="896" alt="共享内存文档显示 WingSummer 字节，右键菜单展开 TestPlugin 子菜单" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/plugin-native-device-zh-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/plugin-native-device-zh-light.png" width="1436" height="896" alt="共享内存文档显示 WingSummer 字节，右键菜单展开 TestPlugin 子菜单" loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+
+
+</div>
+<div class="home-feature__copy">
+<p>原生与 Luau 插件可扩展功能区、右键菜单和停靠面板。C++ SDK 提供组件注册及面向 Luau 的函数绑定。设备插件将共享内存等数据源直接接入十六进制视图。</p>
+<p class="home-feature__links"><a href="/docs/zh/plugins/environment/">插件开发</a> · <a href="/docs/zh/plugins/devices/">设备接口</a></p>
+</div>
+</section>
+
+<h2 id="下载与源码">下载与源码</h2>
+
+<p>主程序采用 AGPL-3.0 许可，C++ 插件 SDK 采用 BSD 3-Clause 许可。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/releases">发行版</a> · <a href="https://gitee.com/wing-cloud/WingHexExplorer2/releases">Gitee 镜像</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2">源码</a> · <a href="/posts/">技术博客</a></p>
+
+    </section>
+  </article>
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>关注:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. 技术来自于 <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

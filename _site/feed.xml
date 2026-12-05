@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://winghexexplorer2-10p3s478.maozi.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://winghexexplorer2-10p3s478.maozi.io/" rel="alternate" type="text/html" /><updated>2026-12-05T10:28:48+00:00</updated><id>https://winghexexplorer2-10p3s478.maozi.io/feed.xml</id><title type="html">WingHexExplorer2</title><subtitle>羽云十六进制浏览器2，开源二进制查看、编辑与分析工具</subtitle><author><name>寂静的羽夏</name></author><entry><title type="html">Piece Tree 与超大文件</title><link href="https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/" rel="alternate" type="text/html" title="Piece Tree 与超大文件" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree</id><content type="html" xml:base="https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/"><![CDATA[<h2 id="从片段表到片段树">从片段表到片段树</h2>
+
+<p>《Piece Chains》从片段引用讲起，再用节点操作推导插入、删除和撤销。它介绍的链表实现有一个直接的取舍：已知节点时，改动相邻节点很简单；只有文件偏移时，需要从链首累加各段长度。WingHexExplorer2 保留片段表的存储模型，用记录了子树字节数的平衡树定位字节。<a href="https://www.catch22.net/tuts/neatpad/piece-chains/">参考文章 Piece Chains</a></p>
+
+<h2 id="文件字节与文档偏移">文件字节与文档偏移</h2>
+
+<p>十六进制浏览器面向的是可随机访问的字节序列。滚动要求连续读取，跳转要求按偏移定位，插入和删除则会改变后续逻辑地址。对于 TB 级文件，存储结构既要允许原始数据按需读取，也要使一次局部编辑的成本主要取决于受影响的片段和新增数据。保存还要面对额外的约束：搜索会话可能持有旧版本，撤销记录也可能继续引用被替换的字节。</p>
+
+<p>WingHexExplorer2 把文档建模为按顺序连接的片段。每段由<strong>数据源、源内偏移、长度</strong>组成。源可以是原始文件、内存里的新增数据或临时存储。逻辑偏移由片段的顺序决定，源内偏移保持局部含义。打开普通文件时，一个原始片段即可覆盖整个文件；此后树的规模主要受片段数量和编辑局部性影响。</p>
+
+<p>一个片段记录的是半开区间 <code class="language-plaintext highlighter-rouge">[offset, offset + length)</code>。它可以指向原始文件的任意一段，也可以引用此前写入的载荷。树中片段的先后顺序决定文档里的顺序。删除只会移除对应的映射；原数据源中的其他区间仍按原位置读取。文档长度等于所有片段的长度之和，不含源内未被引用的空隙。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>对象</th>
+      <th>保存的数据</th>
+      <th>在编辑中的变化</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>数据源</td>
+      <td>可按源内偏移读取的字节</td>
+      <td>原文件保留，新增字节进入内存或临时文件</td>
+    </tr>
+    <tr>
+      <td>叶节点</td>
+      <td>数据源引用、源内起点和长度</td>
+      <td>在编辑边界处分裂，可与连续的邻段合并</td>
+    </tr>
+    <tr>
+      <td>内部节点</td>
+      <td>子树总长度、树高及子节点引用</td>
+      <td>按受影响的路径更新</td>
+    </tr>
+    <tr>
+      <td>文档版本</td>
+      <td>当前树根及内容版本号</td>
+      <td>提交编辑后发布，旧会话可继续持有原根</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="按字节长度索引片段">按字节长度索引片段</h2>
+
+<p>线性片段表可以表达任意编辑结果。随机查询时，它需要累加前序片段的长度。若为每个片段记录绝对逻辑偏移，插入又会使后续键整体移位。Piece Tree 在内部节点记录两个量：子树覆盖的字节长度和用于平衡的高度。查询偏移时，比较目标与左子树的字节长度；进入右子树前扣掉左侧长度。到达叶节点后，将余下的偏移加到源内起点。</p>
+
+<p>这里使用 AVL 平衡。以 <code class="language-plaintext highlighter-rouge">p</code> 表示片段数，单点定位经过约 <code class="language-plaintext highlighter-rouge">O(log p)</code> 个节点。范围读取还要遍历重叠的片段，并自行承担数据源的 I/O。顺序读出整个文档的成本仍由总字节数、存储吞吐和片段分布共同决定。连续修改可能被合并；分散的小修改通常会形成更多片段，因此文档大小和索引大小是两个不同的量。</p>
+
+<p>局部读取采用同一个地址换算。对请求 <code class="language-plaintext highlighter-rouge">[offset, offset + count)</code>，先定位包含起点的叶节点，再分段填充输出缓冲区。一段在叶末结束时，后续字节从下一段的源内起点读取。一个读请求即使横跨多个源，调用方也只会看到连贯的文档偏移。请求长度、涉及的片段数和每个源的读取策略分别影响成本。</p>
+
+<figure>
+  <a href="/assets/figures/piece-seek.svg">
+    <img src="/assets/figures/piece-seek.svg" width="1260" height="611" loading="lazy" decoding="async" alt="按左子树字节数选择分支，再把剩余偏移加到片段的源内起点" />
+  </a>
+  <figcaption>用子树长度将文档偏移逐步换算为源内偏移</figcaption>
+</figure>
+
+<h2 id="分裂拼接与替换">分裂、拼接与替换</h2>
+
+<p>插入、删除、覆写可归结为同一个操作：用一个片段序列替换逻辑区间。实现按起点和长度对树作两次分裂，得到前缀、被替换部分和后缀。新片段与前后缀拼接后，更新路径上的长度和高度，再进行平衡。分裂落在叶片内部时，两个新区间仍引用同一源。拼接只在相邻片段共享数据源且源内区间连续时合并。</p>
+
+<p>可以把核心替换写成下面的伪代码。<code class="language-plaintext highlighter-rouge">split</code> 返回给定位置前后的两棵树，<code class="language-plaintext highlighter-rouge">concat</code> 拼接两个按文档顺序排列的树。撤销命令可以用 <code class="language-plaintext highlighter-rouge">cut</code> 单独保留被替换的树片段。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>prefix, rest    = split(root, offset)
+removed, suffix = split(rest, count)
+nextRoot        = concat(concat(prefix, inserted), suffix)
+</code></pre></div></div>
+
+<p>插入时 <code class="language-plaintext highlighter-rouge">count = 0</code>，删除时 <code class="language-plaintext highlighter-rouge">inserted</code> 为空。分裂在偏移 0 或文档末尾时，可以直接返回原树和空树。连接两个高度不同的树时，<code class="language-plaintext highlighter-rouge">join</code> 沿较高一侧递归，到高度允许的位置接入，再回溯恢复平衡。<code class="language-plaintext highlighter-rouge">concat</code> 另外检查左树末段和右树首段。同一来源且源内连续的两段，其合并后的长度等于两段之和。两个不同的来源即使包含相同数据，也应保留各自的引用。</p>
+
+<h2 id="撤销记录与版本">撤销记录与版本</h2>
+
+<p>节点通过路径复制发布新版本，未修改的子树可以与旧根共享。撤销命令保存被替换的片段树，因而能保留跨数据源的原字节。一次撤销仍是区间替换，反向使用新数据长度和原片段。只读会话与撤销历史会延长对应片段和数据源的生命周期。</p>
+
+<figure>
+  <a href="/assets/figures/piece-roots.svg">
+    <img src="/assets/figures/piece-roots.svg" width="1260" height="481" loading="lazy" decoding="async" alt="读取会话保留旧根，新版本与旧版本共享未修改的子树" />
+  </a>
+  <figcaption>读取会话仍使用旧根，两个版本共享未修改的子树</figcaption>
+</figure>
+
+<p>例如一次大范围删除，文档删除前的片段只保留在被截取的树及仍在使用的旧根中。撤销补回这个范围，重做再次移除；两步都可以重用片段。若某个已删除的新增片段仍由历史引用，其数据不能释放。清空历史也只能释放没有被当前树、读取会话或其他记录引用的部分。</p>
+
+<h2 id="后台读取与搜索">后台读取与搜索</h2>
+
+<p><code class="language-plaintext highlighter-rouge">QHexReadSession</code> 持有不可变的根、缓冲区版本和取消状态。每个消费线程有独立的读取设备和游标。搜索对命中位置及周围字节的读取使用同一会话，避免把旧偏移和新内容组合成一条结果。发布搜索结果前，宿主重新核对文档、版本和数据源状态。内容发生变化时，旧结果失效。设备后端若可被进程外修改，树根固定的是偏移映射，字节稳定性仍由数据源决定。</p>
+
+<p>搜索在逻辑地址空间分块执行，因此模式可以跨过 Piece Tree 叶节点。分块边缘则需要显式重叠。模式长度为 <code class="language-plaintext highlighter-rouge">m</code> 时，每个块向后多看至多 <code class="language-plaintext highlighter-rouge">m - 1</code> 个字节，并只记录起点落在当前块负责范围内的结果。固定模式复用 Qt 的字节匹配器，带通配符的模式按掩码比较。取消和短读由会话传回，失败的扫描结果不会提交到当前文档。</p>
+
+<p>树根不可变只保证地址映射的版本一致。每个读线程仍需要各自的设备游标。对于由插件提供的 <code class="language-plaintext highlighter-rouge">QIODevice</code>，后台会话通过有界、可取消的请求在设备所属线程执行 I/O。所属线程要继续处理事件，否则请求无法完成。实时设备的内容可在后台读取期间变化，搜索结果的有效性应按设备契约判断。</p>
+
+<h2 id="准备和提交一次编辑">准备和提交一次编辑</h2>
+
+<p>编辑可分为准备和提交。后台线程先准备输入载荷，文档线程在提交时校验版本、权限和区间，再更新树根及撤销记录。假设后台任务准备覆写偏移 100，而其间前方插入了一个字节，此时原字段已位于 101。版本校验拒绝旧偏移上的提交，调用方需要重新定位。</p>
+
+<h2 id="保存为什么需要独立的提交阶段">保存为什么需要独立的提交阶段</h2>
+
+<p>普通文件保存按逻辑顺序生成完整输出。后台准备 <code class="language-plaintext highlighter-rouge">QSaveFile</code>，文档线程在提交前核对取消状态、内容版本以及源文件的大小和修改时间。取消、版本变化或源文件失效时，候选输出不会取代目标。普通文件禁用直接覆盖回退。设备保存遵循其后端的定位和写入契约，失败时可能已有部分区间写入。</p>
+
+<p>原地保存或另存后切换文档的数据源时，现有撤销记录和会话可能仍引用旧源。宿主会先保留需要继续访问的旧源，再提交新文件，并以新文件建立当前基线。如果目标提交成功但重新打开失败，调用仍可报告 I/O 错误；排查时应分别核对目标文件和当前文档状态。</p>
+
+<figure>
+  <a href="/assets/figures/piece-save.svg">
+    <img src="/assets/figures/piece-save.svg" width="1260" height="462" loading="lazy" decoding="async" alt="保存后当前树引用新文件，撤销记录继续引用保留的旧源" />
+  </a>
+  <figcaption>新文件成为当前基线，撤销仍从保留的旧源读取</figcaption>
+</figure>
+
+<p>对普通文件，原始页缓存为 16 MiB。每个文档另有可配置的新增载荷驻留预算，默认 16 MiB；超过预算的新增数据写入追加式临时文件。页缓存、树节点、历史和调用方的读取缓冲都会占用额外内存。完整保存与旧源保留还涉及临时目录和目标磁盘容量。衡量 TB 级编辑能力时，应分别看随机定位、增量写入、范围扫描和完整保存。</p>
+
+<p>三类内存的生命周期不同。原文件缓存中的页可以淘汰后重新读取；新写入的字节必须保存到仍可访问的源。追加文件中可能同时有可达和不可达的区段，单个片段释放时并不一定缩小文件。最后一个引用释放后，临时源才能删除。树节点的开销则主要由片段数和旧根存活时间决定。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>操作</th>
+      <th>主要开销</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>按偏移定位</td>
+      <td>树高与目标片段的源读取</td>
+    </tr>
+    <tr>
+      <td>局部修改</td>
+      <td>受影响的树路径及新增载荷</td>
+    </tr>
+    <tr>
+      <td>全量扫描</td>
+      <td>扫描字节数、片段分布和源吞吐</td>
+    </tr>
+    <tr>
+      <td>普通文件保存</td>
+      <td>写出完整内容，必要时还要保留旧源</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="实例一次跨片段替换">实例：一次跨片段替换</h2>
+
+<p>设原始文件含 <code class="language-plaintext highlighter-rouge">ABCDEFGH</code>，在偏移 3 插入 <code class="language-plaintext highlighter-rouge">XY</code>，文档变为 <code class="language-plaintext highlighter-rouge">ABCXYDEFGH</code>。以下是插入后逻辑区间和数据源的对应关系：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>逻辑区间</th>
+      <th>源内区间</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[0, 3)</code></td>
+      <td>原文件 <code class="language-plaintext highlighter-rouge">[0, 3)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ABC</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[3, 5)</code></td>
+      <td>新增源 <code class="language-plaintext highlighter-rouge">[0, 2)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">XY</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[5, 10)</code></td>
+      <td>原文件 <code class="language-plaintext highlighter-rouge">[3, 8)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">DEFGH</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<figure>
+  <a href="/assets/figures/piece-split.svg">
+    <img src="/assets/figures/piece-split.svg" width="1260" height="462" loading="lazy" decoding="async" alt="ABC 与 DEFGH 仍从原文件读取，XY 从新增数据源读取" />
+  </a>
+  <figcaption>原文件偏移 3 的 D 映射到文档偏移 5</figcaption>
+</figure>
+
+<p>此时在偏移 2 读取四字节，读取依次跨过原文件、新增源和原文件，返回 <code class="language-plaintext highlighter-rouge">CXYD</code>。再将 <code class="language-plaintext highlighter-rouge">[4, 7)</code> 替换为 <code class="language-plaintext highlighter-rouge">12</code>，被移除的是 <code class="language-plaintext highlighter-rouge">YDE</code>，文档变为 <code class="language-plaintext highlighter-rouge">ABCX12FGH</code>。其中 <code class="language-plaintext highlighter-rouge">Y</code> 来自新增源，<code class="language-plaintext highlighter-rouge">DE</code> 来自原文件。撤销记录保留这两段，撤销时只需在偏移 4 以三字节替换 <code class="language-plaintext highlighter-rouge">12</code>。如果在两次编辑之间已经启动搜索，旧根中的这段映射仍对应 <code class="language-plaintext highlighter-rouge">CXYD</code>。编辑会使旧扫描结果失效，不能把它作为新版本的命中位置发布。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qhexstorage.cpp">片段树</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qfilebuffer.cpp">文件缓冲区</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qhexreadsession.cpp">只读会话</a> · <a href="/docs/zh/user/large-files/">超大文件编辑</a></p>]]></content><author><name>寂静的羽夏</name></author><summary type="html"><![CDATA[WingHexExplorer2 如何用带字节长度的片段树管理逻辑地址，并协调后台读取、编辑提交、保存和撤销。]]></summary></entry><entry><title type="html">WingHexExplorer2 插件调用机制</title><link href="https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/" rel="alternate" type="text/html" title="WingHexExplorer2 插件调用机制" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls</id><content type="html" xml:base="https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/"><![CDATA[<h2 id="接口契约与调用方向">接口契约与调用方向</h2>
+
+<p>原生插件和宿主分别编译。SDK 为插件提供带有确定参数与返回类型的 C++ 函数，宿主负责实现这些函数所代表的能力，例如读取字节、定位光标、登记界面组件和调用服务。插件调用宿主接口时，通过 Qt 元对象描述找到实现入口。宿主窗口、停靠布局和文件缓冲区仍由宿主维护。</p>
+
+<p>一次插件侧调用包含四步：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>层</th>
+      <th>输入</th>
+      <th>职责</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SDK 函数</td>
+      <td>插件提供的业务参数</td>
+      <td>定义公开签名、返回值及调用方式</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SETUP_CALL_CONTEXT</code></td>
+      <td>函数名、成员函数指针及当前调用表</td>
+      <td>生成签名键，取得宿主的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code></td>
+    </tr>
+    <tr>
+      <td>Qt 元调用</td>
+      <td>接收对象、调用者、业务参数和返回值存储</td>
+      <td>按元方法描述执行目标槽</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PluginSystem</code></td>
+      <td>发送对象和业务参数</td>
+      <td>校验调用方，定位文档或服务，执行具体操作</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>插件装载时建立的是这条调用路径的上下文；按钮点击、脚本绑定或其他插件逻辑可以在其后触发多次调用。宿主主动调用插件实现的生命周期方法、已登记的操作或事件回调，是另一条调用方向。以菜单动作为例，宿主先分派动作，动作回调内部才可能通过上表所示的路径读写文档。</p>
+
+<h2 id="宿主如何建立调用表">宿主如何建立调用表</h2>
+
+<p><code class="language-plaintext highlighter-rouge">PluginSystem</code> 构造时从自己的 Qt 元对象遍历方法，并按两项条件收录方法：公开槽，首个参数的元类型为 <code class="language-plaintext highlighter-rouge">const QObject *</code>。对于每个符合约定的入口，宿主用方法名和<strong>首参之后</strong>的参数类型 ID 生成 <code class="language-plaintext highlighter-rouge">FunctionSig</code>，把完整的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code> 作为值存入调用表。</p>
+
+<p>这种映射同时保留了两种签名。按 SDK 签名查表时，键只有插件交付的业务参数。执行时使用 Qt 保留的完整签名，宿主因此可以得到调用者。不同重载按业务参数类型区分，返回类型由实际调用时的返回参数与元方法对应。</p>
+
+<figure>
+  <a href="/assets/figures/plugin-load.svg">
+    <img src="/assets/figures/plugin-load.svg" width="1260" height="621" loading="lazy" decoding="async" alt="宿主装载候选插件，经原生或 Luau 载体创建对象，再完成初始化和登记" />
+  </a>
+  <figcaption>装载产生插件实例，调用表在初始化前交付</figcaption>
+</figure>
+
+<p>普通插件装载时，<code class="language-plaintext highlighter-rouge">applyFunctionTables()</code> 通过 <code class="language-plaintext highlighter-rouge">CallTableEvent</code> 将调用表及接收对象交给插件。SDK 内部的 <code class="language-plaintext highlighter-rouge">WingPluginCallsCore</code> 处理这次事件。该过程发生在 <code class="language-plaintext highlighter-rouge">init()</code> 之前，插件构造函数中的对象尚未收到调用表。插件创建 <code class="language-plaintext highlighter-rouge">WingPluginWidget</code> 时，窗口从所有者取得表和接收对象，并保存插件身份。因而一个按钮即使位于插件窗口内，宿主识别出的调用者仍是该插件实例。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/class/plugin/pluginsystem.cpp">宿主建表和装载时机</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingplugincalls.cpp">SDK 接收调用表</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingpluginwidget.cpp">插件窗口的调用上下文</a></p>
+
+<h2 id="公共宏与-qt-元对象分派">公共宏与 Qt 元对象分派</h2>
+
+<p><code class="language-plaintext highlighter-rouge">SETUP_CALL_CONTEXT</code> 是这组 SDK 函数的共同入口。它用 <code class="language-plaintext highlighter-rouge">__func__</code> 得到名称，并从成员函数指针的参数类型生成元类型 ID；签名键可以在同一个函数内复用。宏从当前对象的调用表取得对应的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code>。类型无法组成签名或签名不在表中时，SDK 会留下 <code class="language-plaintext highlighter-rouge">[InvokeCall]</code> 诊断信息。</p>
+
+<p>随后由 SDK 函数显式调用 <code class="language-plaintext highlighter-rouge">QMetaMethod::invoke()</code>。接收对象来自 <code class="language-plaintext highlighter-rouge">callReceiver()</code>，首个实参由 <code class="language-plaintext highlighter-rouge">getSender()</code> 提供，业务参数随后传入。具有返回值的接口还会提供 <code class="language-plaintext highlighter-rouge">qReturnArg</code>，由元调用把返回值写入 SDK 的局部变量。元对象描述负责方法匹配和调用；当接口指定 <code class="language-plaintext highlighter-rouge">Qt::DirectConnection</code> 时，目标槽立即在发起调用的线程执行。线程约束仍由各接口约定，直接连接本身不会将操作转交给 GUI 线程。</p>
+
+<p>注册自定义参数时应保持 SDK、插件与宿主使用相同的类型声明。遇到查表失败，先核对构建所用 SDK 和参数类型。若已取得有效的元方法，则继续核对调用方式、返回值类型和实际传入的对象。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingcore.h">公共宏和签名生成</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/iwingplugincalls.cpp">SDK 调用实现</a></p>
+
+<h2 id="宿主如何解析调用上下文">宿主如何解析调用上下文</h2>
+
+<p><code class="language-plaintext highlighter-rouge">PluginSystem</code> 的文档接口通过发送对象识别所属插件，并检查对象类型及停用状态。定位文档时，插件若在当前上下文中选定了文档句柄，宿主会查询该插件的句柄记录。当前句柄不存在时，由接口选择适用的回退；例如读取入口在没有指定句柄时使用主窗口的活动页。已经指定的句柄若解析失败，读取返回空结果。持有明确的文档上下文，可以让一组操作针对同一份文档，并使目标选择独立于当前可见的标签。</p>
+
+<p>查表失败、元调用未成功、宿主无法定位文档和文档的实际短读属于不同层级。SDK 读取函数会初始化一个空的 <code class="language-plaintext highlighter-rouge">QByteArray</code>，因此单看空数组无法区分这些原因。宿主侧的发送者校验、句柄选择以及读出的实际长度，分别提供了定位依据。</p>
+
+<p>插件间服务调用在宿主内部还有一次路由。<code class="language-plaintext highlighter-rouge">invokeService()</code> 把插件 ID、服务名、连接类型及参数描述交给 <code class="language-plaintext highlighter-rouge">PluginSystem::invokeServiceImpl()</code>。原生目标匹配接收插件的 Qt 元方法，并补入表示调用方的 <code class="language-plaintext highlighter-rouge">SenderInfo</code>。Luau 目标查找其导出的服务，把参数经 Qt 值转换交给目标 VM，再按请求类型转换返回值。普通文档调用与跨插件服务共用宿主管理的身份和生命周期，各自查找的是不同的目标。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/class/plugin/pluginsystem.cpp">原生分派与句柄解析</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/luau/runtime/scriptserviceapi.cpp">Luau 服务的参数与返回值转换</a></p>
+
+<h2 id="实例testplugin-读取-elf-签名">实例：TestPlugin 读取 ELF 签名</h2>
+
+<p>TestPlugin 的 <code class="language-plaintext highlighter-rouge">ReaderTestForm</code> 是 <code class="language-plaintext highlighter-rouge">WingPluginWidget</code>。点击 <strong>ByteArray</strong> 后，回调从界面取出偏移和长度，并调用 SDK 的 <code class="language-plaintext highlighter-rouge">readBytes()</code>。输入 <code class="language-plaintext highlighter-rouge">0</code> 和 <code class="language-plaintext highlighter-rouge">4</code> 时，该调用沿以下路径分派：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ReaderTestForm::readByteArray()
+  → IWingPluginCallsOp::readBytes(0, 4)
+  → SETUP_CALL_CONTEXT：用 readBytes(qsizetype, qsizetype) 取出 QMetaMethod
+  → QMetaMethod::invoke()：传入 PluginSystem、TestPlugin、0 和 4
+  → PluginSystem::readBytes(sender, offset, count)
+  → pluginCurrentEditor() → EditorView::readBytes()
+</code></pre></div></div>
+
+<p>SDK 实现显示了查表、传参和返回值的对应关系：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QByteArray</span> <span class="n">IWingPluginCallsOp</span><span class="o">::</span><span class="n">readBytes</span><span class="p">(</span><span class="n">qsizetype</span> <span class="n">offset</span><span class="p">,</span>
+                                         <span class="n">qsizetype</span> <span class="n">count</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="n">SETUP_CALL_CONTEXT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">IWingPluginCallsOp</span><span class="o">::</span><span class="n">readBytes</span><span class="p">);</span>
+    <span class="n">QByteArray</span> <span class="n">ret</span><span class="p">;</span>
+    <span class="n">m</span><span class="p">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">callReceiver</span><span class="p">(),</span> <span class="n">Qt</span><span class="o">::</span><span class="n">DirectConnection</span><span class="p">,</span> <span class="n">qReturnArg</span><span class="p">(</span><span class="n">ret</span><span class="p">),</span> <span class="n">getSender</span><span class="p">(),</span>
+             <span class="n">offset</span><span class="p">,</span> <span class="n">count</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>宿主首先核对 <code class="language-plaintext highlighter-rouge">sender</code>，随后把已定位的文档、偏移和长度交给浏览页。浏览页检查读取上限，在读锁内读取文档。以活动 ELF 文件为例，前四字节为 <code class="language-plaintext highlighter-rouge">7f 45 4c 46</code>，由 Qt 元调用写回 <code class="language-plaintext highlighter-rouge">ret</code>，最后由 TestPlugin 格式化显示。字节数组从文档到插件的返回路径与请求方向相反，期间无需把浏览页和缓冲区对象暴露给按钮回调。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/TestPlugin/readertestform.cpp">按钮回调</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/control/editorview.cpp">浏览页读取实现</a> · <a href="/docs/zh/plugins/debugging/">调试断点和可复现实验</a></p>]]></content><author><name>寂静的羽夏</name></author><summary type="html"><![CDATA[插件 SDK 如何建立调用契约，借助 Qt 元对象分派请求，并在 PluginSystem 中解析调用者及其文档上下文。]]></summary></entry></feed>

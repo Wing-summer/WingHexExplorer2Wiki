@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 462" width="1260" height="462" role="img" aria-labelledby="title">
+  <title id="title">Plugin debugging checkpoints</title>
+  <style>
+    text { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #f5f7fc; }
+    .heading { font-size: 42px; font-weight: bold; }
+    .label { font-size: 31px; font-weight: bold; }
+    .sub { font-size: 26px; fill: #c1d0e8; }
+    .value, .result { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+    .value { font-size: 30px; }
+    .result { font-size: 26px; fill: #c1d0e8; }
+  </style>
+  <rect width="1260" height="462" fill="#151b27"/>
+  <text x="45" y="68" class="heading" text-anchor="start">Plugin debugging checkpoints</text>
+  <rect x="44" y="101" width="1172" height="98" rx="14" fill="#232e40" stroke="#405678" stroke-width="3"/>
+  <rect x="58" y="115" width="10" height="70" rx="4" fill="#64d2ea"/>
+  <text x="85" y="156" class="label" text-anchor="start">First load</text>
+  <text x="530" y="136" class="value" text-anchor="start">inspect plugin ID and logs</text>
+  <text x="530" y="177" class="result" text-anchor="start">did the initialization run?</text>
+  <rect x="44" y="215" width="1172" height="98" rx="14" fill="#232e40" stroke="#405678" stroke-width="3"/>
+  <rect x="58" y="229" width="10" height="70" rx="4" fill="#ffcb79"/>
+  <text x="85" y="270" class="label" text-anchor="start">Action callback</text>
+  <text x="530" y="250" class="value" text-anchor="start">invoke one known action</text>
+  <text x="530" y="291" class="result" text-anchor="start">did the callback return?</text>
+  <rect x="44" y="329" width="1172" height="98" rx="14" fill="#232e40" stroke="#405678" stroke-width="3"/>
+  <rect x="58" y="343" width="10" height="70" rx="4" fill="#a9e7a8"/>
+  <text x="85" y="384" class="label" text-anchor="start">Normal unload</text>
+  <text x="530" y="364" class="value" text-anchor="start">close the test document</text>
+  <text x="530" y="405" class="result" text-anchor="start">did the registered entry disappear?</text>
+</svg>

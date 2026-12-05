@@ -1,0 +1,612 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Piece Tree 与超大文件 - WingHexExplorer2</title>
+<meta name="description" content="WingHexExplorer2 如何用带字节长度的片段树管理逻辑地址，并协调后台读取、编辑提交、保存和撤销。">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="Piece Tree 与超大文件">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/">
+
+
+  <meta property="og:description" content="WingHexExplorer2 如何用带字节长度的片段树管理逻辑地址，并协调后台读取、编辑提交、保存和撤销。">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-11-29T00:00:00+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">转到主导航栏</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">转到内容</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">转到底部</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/">
+          WingHexExplorer2
+          <span class="site-subtitle">羽云十六进制浏览器2</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >主页</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >博客</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/docs/"
+                
+                
+              >文档</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/about/"
+                
+                
+              >关于</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/en/" lang="en-US" hreflang="en-US" data-site-language="en">English</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="切换到浅色主题"
+                data-label-dark="切换到深色主题">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">切换菜单</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  
+    <div class="author__avatar">
+      <a href="https://winghexexplorer2-10p3s478.maozi.io/">
+        <img src="/assets/images/author.jpg" alt="寂静的羽夏" itemprop="image" class="u-photo">
+      </a>
+    </div>
+  
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://winghexexplorer2-10p3s478.maozi.io/" itemprop="url">寂静的羽夏</a>
+    </h3>
+    
+      <div class="author__bio p-note" itemprop="description">
+        <p>一个热爱计算机技术的菜鸟</p>
+
+      </div>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">关注</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+        
+          
+            <li><a href="mailto:wing-summer@qq.com" rel="nofollow noopener noreferrer me"><i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i><span class="label">Email</span></a></li>
+          
+        
+          
+            <li><a href="https://www.cnblogs.com/wingsummer" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span class="label">Website</span></a></li>
+          
+        
+          
+            <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
+          
+        
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Piece Tree 与超大文件">
+    <meta itemprop="description" content="WingHexExplorer2 如何用带字节长度的片段树管理逻辑地址，并协调后台读取、编辑提交、保存和撤销。">
+    <meta itemprop="datePublished" content="2026-11-29T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/" itemprop="url">Piece Tree 与超大文件
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> 目录</h4></header>
+              <ul class="toc__menu"><li><a href="#从片段表到片段树">从片段表到片段树</a></li><li><a href="#文件字节与文档偏移">文件字节与文档偏移</a></li><li><a href="#按字节长度索引片段">按字节长度索引片段</a></li><li><a href="#分裂拼接与替换">分裂、拼接与替换</a></li><li><a href="#撤销记录与版本">撤销记录与版本</a></li><li><a href="#后台读取与搜索">后台读取与搜索</a></li><li><a href="#准备和提交一次编辑">准备和提交一次编辑</a></li><li><a href="#保存为什么需要独立的提交阶段">保存为什么需要独立的提交阶段</a></li><li><a href="#实例一次跨片段替换">实例：一次跨片段替换</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="从片段表到片段树">从片段表到片段树</h2>
+
+<p>《Piece Chains》从片段引用讲起，再用节点操作推导插入、删除和撤销。它介绍的链表实现有一个直接的取舍：已知节点时，改动相邻节点很简单；只有文件偏移时，需要从链首累加各段长度。WingHexExplorer2 保留片段表的存储模型，用记录了子树字节数的平衡树定位字节。<a href="https://www.catch22.net/tuts/neatpad/piece-chains/">参考文章 Piece Chains</a></p>
+
+<h2 id="文件字节与文档偏移">文件字节与文档偏移</h2>
+
+<p>十六进制浏览器面向的是可随机访问的字节序列。滚动要求连续读取，跳转要求按偏移定位，插入和删除则会改变后续逻辑地址。对于 TB 级文件，存储结构既要允许原始数据按需读取，也要使一次局部编辑的成本主要取决于受影响的片段和新增数据。保存还要面对额外的约束：搜索会话可能持有旧版本，撤销记录也可能继续引用被替换的字节。</p>
+
+<p>WingHexExplorer2 把文档建模为按顺序连接的片段。每段由<strong>数据源、源内偏移、长度</strong>组成。源可以是原始文件、内存里的新增数据或临时存储。逻辑偏移由片段的顺序决定，源内偏移保持局部含义。打开普通文件时，一个原始片段即可覆盖整个文件；此后树的规模主要受片段数量和编辑局部性影响。</p>
+
+<p>一个片段记录的是半开区间 <code class="language-plaintext highlighter-rouge">[offset, offset + length)</code>。它可以指向原始文件的任意一段，也可以引用此前写入的载荷。树中片段的先后顺序决定文档里的顺序。删除只会移除对应的映射；原数据源中的其他区间仍按原位置读取。文档长度等于所有片段的长度之和，不含源内未被引用的空隙。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>对象</th>
+      <th>保存的数据</th>
+      <th>在编辑中的变化</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>数据源</td>
+      <td>可按源内偏移读取的字节</td>
+      <td>原文件保留，新增字节进入内存或临时文件</td>
+    </tr>
+    <tr>
+      <td>叶节点</td>
+      <td>数据源引用、源内起点和长度</td>
+      <td>在编辑边界处分裂，可与连续的邻段合并</td>
+    </tr>
+    <tr>
+      <td>内部节点</td>
+      <td>子树总长度、树高及子节点引用</td>
+      <td>按受影响的路径更新</td>
+    </tr>
+    <tr>
+      <td>文档版本</td>
+      <td>当前树根及内容版本号</td>
+      <td>提交编辑后发布，旧会话可继续持有原根</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="按字节长度索引片段">按字节长度索引片段</h2>
+
+<p>线性片段表可以表达任意编辑结果。随机查询时，它需要累加前序片段的长度。若为每个片段记录绝对逻辑偏移，插入又会使后续键整体移位。Piece Tree 在内部节点记录两个量：子树覆盖的字节长度和用于平衡的高度。查询偏移时，比较目标与左子树的字节长度；进入右子树前扣掉左侧长度。到达叶节点后，将余下的偏移加到源内起点。</p>
+
+<p>这里使用 AVL 平衡。以 <code class="language-plaintext highlighter-rouge">p</code> 表示片段数，单点定位经过约 <code class="language-plaintext highlighter-rouge">O(log p)</code> 个节点。范围读取还要遍历重叠的片段，并自行承担数据源的 I/O。顺序读出整个文档的成本仍由总字节数、存储吞吐和片段分布共同决定。连续修改可能被合并；分散的小修改通常会形成更多片段，因此文档大小和索引大小是两个不同的量。</p>
+
+<p>局部读取采用同一个地址换算。对请求 <code class="language-plaintext highlighter-rouge">[offset, offset + count)</code>，先定位包含起点的叶节点，再分段填充输出缓冲区。一段在叶末结束时，后续字节从下一段的源内起点读取。一个读请求即使横跨多个源，调用方也只会看到连贯的文档偏移。请求长度、涉及的片段数和每个源的读取策略分别影响成本。</p>
+
+<figure>
+  <a href="/assets/figures/piece-seek.svg">
+    <img src="/assets/figures/piece-seek.svg" width="1260" height="611" loading="lazy" decoding="async" alt="按左子树字节数选择分支，再把剩余偏移加到片段的源内起点" />
+  </a>
+  <figcaption>用子树长度将文档偏移逐步换算为源内偏移</figcaption>
+</figure>
+
+<h2 id="分裂拼接与替换">分裂、拼接与替换</h2>
+
+<p>插入、删除、覆写可归结为同一个操作：用一个片段序列替换逻辑区间。实现按起点和长度对树作两次分裂，得到前缀、被替换部分和后缀。新片段与前后缀拼接后，更新路径上的长度和高度，再进行平衡。分裂落在叶片内部时，两个新区间仍引用同一源。拼接只在相邻片段共享数据源且源内区间连续时合并。</p>
+
+<p>可以把核心替换写成下面的伪代码。<code class="language-plaintext highlighter-rouge">split</code> 返回给定位置前后的两棵树，<code class="language-plaintext highlighter-rouge">concat</code> 拼接两个按文档顺序排列的树。撤销命令可以用 <code class="language-plaintext highlighter-rouge">cut</code> 单独保留被替换的树片段。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>prefix, rest    = split(root, offset)
+removed, suffix = split(rest, count)
+nextRoot        = concat(concat(prefix, inserted), suffix)
+</code></pre></div></div>
+
+<p>插入时 <code class="language-plaintext highlighter-rouge">count = 0</code>，删除时 <code class="language-plaintext highlighter-rouge">inserted</code> 为空。分裂在偏移 0 或文档末尾时，可以直接返回原树和空树。连接两个高度不同的树时，<code class="language-plaintext highlighter-rouge">join</code> 沿较高一侧递归，到高度允许的位置接入，再回溯恢复平衡。<code class="language-plaintext highlighter-rouge">concat</code> 另外检查左树末段和右树首段。同一来源且源内连续的两段，其合并后的长度等于两段之和。两个不同的来源即使包含相同数据，也应保留各自的引用。</p>
+
+<h2 id="撤销记录与版本">撤销记录与版本</h2>
+
+<p>节点通过路径复制发布新版本，未修改的子树可以与旧根共享。撤销命令保存被替换的片段树，因而能保留跨数据源的原字节。一次撤销仍是区间替换，反向使用新数据长度和原片段。只读会话与撤销历史会延长对应片段和数据源的生命周期。</p>
+
+<figure>
+  <a href="/assets/figures/piece-roots.svg">
+    <img src="/assets/figures/piece-roots.svg" width="1260" height="481" loading="lazy" decoding="async" alt="读取会话保留旧根，新版本与旧版本共享未修改的子树" />
+  </a>
+  <figcaption>读取会话仍使用旧根，两个版本共享未修改的子树</figcaption>
+</figure>
+
+<p>例如一次大范围删除，文档删除前的片段只保留在被截取的树及仍在使用的旧根中。撤销补回这个范围，重做再次移除；两步都可以重用片段。若某个已删除的新增片段仍由历史引用，其数据不能释放。清空历史也只能释放没有被当前树、读取会话或其他记录引用的部分。</p>
+
+<h2 id="后台读取与搜索">后台读取与搜索</h2>
+
+<p><code class="language-plaintext highlighter-rouge">QHexReadSession</code> 持有不可变的根、缓冲区版本和取消状态。每个消费线程有独立的读取设备和游标。搜索对命中位置及周围字节的读取使用同一会话，避免把旧偏移和新内容组合成一条结果。发布搜索结果前，宿主重新核对文档、版本和数据源状态。内容发生变化时，旧结果失效。设备后端若可被进程外修改，树根固定的是偏移映射，字节稳定性仍由数据源决定。</p>
+
+<p>搜索在逻辑地址空间分块执行，因此模式可以跨过 Piece Tree 叶节点。分块边缘则需要显式重叠。模式长度为 <code class="language-plaintext highlighter-rouge">m</code> 时，每个块向后多看至多 <code class="language-plaintext highlighter-rouge">m - 1</code> 个字节，并只记录起点落在当前块负责范围内的结果。固定模式复用 Qt 的字节匹配器，带通配符的模式按掩码比较。取消和短读由会话传回，失败的扫描结果不会提交到当前文档。</p>
+
+<p>树根不可变只保证地址映射的版本一致。每个读线程仍需要各自的设备游标。对于由插件提供的 <code class="language-plaintext highlighter-rouge">QIODevice</code>，后台会话通过有界、可取消的请求在设备所属线程执行 I/O。所属线程要继续处理事件，否则请求无法完成。实时设备的内容可在后台读取期间变化，搜索结果的有效性应按设备契约判断。</p>
+
+<h2 id="准备和提交一次编辑">准备和提交一次编辑</h2>
+
+<p>编辑可分为准备和提交。后台线程先准备输入载荷，文档线程在提交时校验版本、权限和区间，再更新树根及撤销记录。假设后台任务准备覆写偏移 100，而其间前方插入了一个字节，此时原字段已位于 101。版本校验拒绝旧偏移上的提交，调用方需要重新定位。</p>
+
+<h2 id="保存为什么需要独立的提交阶段">保存为什么需要独立的提交阶段</h2>
+
+<p>普通文件保存按逻辑顺序生成完整输出。后台准备 <code class="language-plaintext highlighter-rouge">QSaveFile</code>，文档线程在提交前核对取消状态、内容版本以及源文件的大小和修改时间。取消、版本变化或源文件失效时，候选输出不会取代目标。普通文件禁用直接覆盖回退。设备保存遵循其后端的定位和写入契约，失败时可能已有部分区间写入。</p>
+
+<p>原地保存或另存后切换文档的数据源时，现有撤销记录和会话可能仍引用旧源。宿主会先保留需要继续访问的旧源，再提交新文件，并以新文件建立当前基线。如果目标提交成功但重新打开失败，调用仍可报告 I/O 错误；排查时应分别核对目标文件和当前文档状态。</p>
+
+<figure>
+  <a href="/assets/figures/piece-save.svg">
+    <img src="/assets/figures/piece-save.svg" width="1260" height="462" loading="lazy" decoding="async" alt="保存后当前树引用新文件，撤销记录继续引用保留的旧源" />
+  </a>
+  <figcaption>新文件成为当前基线，撤销仍从保留的旧源读取</figcaption>
+</figure>
+
+<p>对普通文件，原始页缓存为 16 MiB。每个文档另有可配置的新增载荷驻留预算，默认 16 MiB；超过预算的新增数据写入追加式临时文件。页缓存、树节点、历史和调用方的读取缓冲都会占用额外内存。完整保存与旧源保留还涉及临时目录和目标磁盘容量。衡量 TB 级编辑能力时，应分别看随机定位、增量写入、范围扫描和完整保存。</p>
+
+<p>三类内存的生命周期不同。原文件缓存中的页可以淘汰后重新读取；新写入的字节必须保存到仍可访问的源。追加文件中可能同时有可达和不可达的区段，单个片段释放时并不一定缩小文件。最后一个引用释放后，临时源才能删除。树节点的开销则主要由片段数和旧根存活时间决定。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>操作</th>
+      <th>主要开销</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>按偏移定位</td>
+      <td>树高与目标片段的源读取</td>
+    </tr>
+    <tr>
+      <td>局部修改</td>
+      <td>受影响的树路径及新增载荷</td>
+    </tr>
+    <tr>
+      <td>全量扫描</td>
+      <td>扫描字节数、片段分布和源吞吐</td>
+    </tr>
+    <tr>
+      <td>普通文件保存</td>
+      <td>写出完整内容，必要时还要保留旧源</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="实例一次跨片段替换">实例：一次跨片段替换</h2>
+
+<p>设原始文件含 <code class="language-plaintext highlighter-rouge">ABCDEFGH</code>，在偏移 3 插入 <code class="language-plaintext highlighter-rouge">XY</code>，文档变为 <code class="language-plaintext highlighter-rouge">ABCXYDEFGH</code>。以下是插入后逻辑区间和数据源的对应关系：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>逻辑区间</th>
+      <th>源内区间</th>
+      <th>内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[0, 3)</code></td>
+      <td>原文件 <code class="language-plaintext highlighter-rouge">[0, 3)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">ABC</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[3, 5)</code></td>
+      <td>新增源 <code class="language-plaintext highlighter-rouge">[0, 2)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">XY</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">[5, 10)</code></td>
+      <td>原文件 <code class="language-plaintext highlighter-rouge">[3, 8)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">DEFGH</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<figure>
+  <a href="/assets/figures/piece-split.svg">
+    <img src="/assets/figures/piece-split.svg" width="1260" height="462" loading="lazy" decoding="async" alt="ABC 与 DEFGH 仍从原文件读取，XY 从新增数据源读取" />
+  </a>
+  <figcaption>原文件偏移 3 的 D 映射到文档偏移 5</figcaption>
+</figure>
+
+<p>此时在偏移 2 读取四字节，读取依次跨过原文件、新增源和原文件，返回 <code class="language-plaintext highlighter-rouge">CXYD</code>。再将 <code class="language-plaintext highlighter-rouge">[4, 7)</code> 替换为 <code class="language-plaintext highlighter-rouge">12</code>，被移除的是 <code class="language-plaintext highlighter-rouge">YDE</code>，文档变为 <code class="language-plaintext highlighter-rouge">ABCX12FGH</code>。其中 <code class="language-plaintext highlighter-rouge">Y</code> 来自新增源，<code class="language-plaintext highlighter-rouge">DE</code> 来自原文件。撤销记录保留这两段，撤销时只需在偏移 4 以三字节替换 <code class="language-plaintext highlighter-rouge">12</code>。如果在两次编辑之间已经启动搜索，旧根中的这段映射仍对应 <code class="language-plaintext highlighter-rouge">CXYD</code>。编辑会使旧扫描结果失效，不能把它作为新版本的命中位置发布。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qhexstorage.cpp">片段树</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qfilebuffer.cpp">文件缓冲区</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/3rdparty/QHexView/document/buffer/qhexreadsession.cpp">只读会话</a> · <a href="/docs/zh/user/large-files/">超大文件编辑</a></p>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> 更新时间:</strong> <time class="dt-published" datetime="2026-11-29T00:00:00+00:00">November 29, 2026</time></p>
+
+      </footer>
+
+      <section class="page__share">
+  <h4 class="page__share-title">分享</h4>
+
+  <a href="https://twitter.com/intent/tweet?text=Piece+Tree+%E4%B8%8E%E8%B6%85%E5%A4%A7%E6%96%87%E4%BB%B6%20https%3A%2F%2Fwinghexexplorer2-10p3s478.maozi.io%2Fposts%2Fpiece-tree%2F" class="btn btn--twitter" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 Twitter"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwinghexexplorer2-10p3s478.maozi.io%2Fposts%2Fpiece-tree%2F" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 Facebook"><i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://winghexexplorer2-10p3s478.maozi.io/posts/piece-tree/" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+</section>
+
+
+      
+        
+  <nav class="pagination">
+    
+      <a href="#" class="pagination--pager disabled">上一页</a>
+    
+    
+      <a href="/posts/plugin-calls/" class="pagination--pager" title="WingHexExplorer2 插件调用机制">下一页</a>
+    
+  </nav>
+
+
+      
+    </div>
+
+    
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>关注:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. 技术来自于 <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

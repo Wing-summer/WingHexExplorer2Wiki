@@ -1,0 +1,534 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>WingHexExplorer2 插件调用机制</title>
+<meta name="description" content="插件 SDK 如何建立调用契约，借助 Qt 元对象分派请求，并在 PluginSystem 中解析调用者及其文档上下文。">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="WingHexExplorer2 插件调用机制">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/">
+
+
+  <meta property="og:description" content="插件 SDK 如何建立调用契约，借助 Qt 元对象分派请求，并在 PluginSystem 中解析调用者及其文档上下文。">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-11-29T00:00:00+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">转到主导航栏</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">转到内容</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">转到底部</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/">
+          WingHexExplorer2
+          <span class="site-subtitle">羽云十六进制浏览器2</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >主页</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >博客</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/docs/"
+                
+                
+              >文档</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/about/"
+                
+                
+              >关于</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/en/" lang="en-US" hreflang="en-US" data-site-language="en">English</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="切换到浅色主题"
+                data-label-dark="切换到深色主题">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">切换菜单</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  
+    <div class="author__avatar">
+      <a href="https://winghexexplorer2-10p3s478.maozi.io/">
+        <img src="/assets/images/author.jpg" alt="寂静的羽夏" itemprop="image" class="u-photo">
+      </a>
+    </div>
+  
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://winghexexplorer2-10p3s478.maozi.io/" itemprop="url">寂静的羽夏</a>
+    </h3>
+    
+      <div class="author__bio p-note" itemprop="description">
+        <p>一个热爱计算机技术的菜鸟</p>
+
+      </div>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">关注</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+        
+          
+            <li><a href="mailto:wing-summer@qq.com" rel="nofollow noopener noreferrer me"><i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i><span class="label">Email</span></a></li>
+          
+        
+          
+            <li><a href="https://www.cnblogs.com/wingsummer" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fas fa-fw fa-link" aria-hidden="true"></i><span class="label">Website</span></a></li>
+          
+        
+          
+            <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fab fa-fw fa-github" aria-hidden="true"></i><span class="label">GitHub</span></a></li>
+          
+        
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="WingHexExplorer2 插件调用机制">
+    <meta itemprop="description" content="插件 SDK 如何建立调用契约，借助 Qt 元对象分派请求，并在 PluginSystem 中解析调用者及其文档上下文。">
+    <meta itemprop="datePublished" content="2026-11-29T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/" itemprop="url">WingHexExplorer2 插件调用机制
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> 目录</h4></header>
+              <ul class="toc__menu"><li><a href="#接口契约与调用方向">接口契约与调用方向</a></li><li><a href="#宿主如何建立调用表">宿主如何建立调用表</a></li><li><a href="#公共宏与-qt-元对象分派">公共宏与 Qt 元对象分派</a></li><li><a href="#宿主如何解析调用上下文">宿主如何解析调用上下文</a></li><li><a href="#实例testplugin-读取-elf-签名">实例：TestPlugin 读取 ELF 签名</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="接口契约与调用方向">接口契约与调用方向</h2>
+
+<p>原生插件和宿主分别编译。SDK 为插件提供带有确定参数与返回类型的 C++ 函数，宿主负责实现这些函数所代表的能力，例如读取字节、定位光标、登记界面组件和调用服务。插件调用宿主接口时，通过 Qt 元对象描述找到实现入口。宿主窗口、停靠布局和文件缓冲区仍由宿主维护。</p>
+
+<p>一次插件侧调用包含四步：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>层</th>
+      <th>输入</th>
+      <th>职责</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SDK 函数</td>
+      <td>插件提供的业务参数</td>
+      <td>定义公开签名、返回值及调用方式</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SETUP_CALL_CONTEXT</code></td>
+      <td>函数名、成员函数指针及当前调用表</td>
+      <td>生成签名键，取得宿主的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code></td>
+    </tr>
+    <tr>
+      <td>Qt 元调用</td>
+      <td>接收对象、调用者、业务参数和返回值存储</td>
+      <td>按元方法描述执行目标槽</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PluginSystem</code></td>
+      <td>发送对象和业务参数</td>
+      <td>校验调用方，定位文档或服务，执行具体操作</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>插件装载时建立的是这条调用路径的上下文；按钮点击、脚本绑定或其他插件逻辑可以在其后触发多次调用。宿主主动调用插件实现的生命周期方法、已登记的操作或事件回调，是另一条调用方向。以菜单动作为例，宿主先分派动作，动作回调内部才可能通过上表所示的路径读写文档。</p>
+
+<h2 id="宿主如何建立调用表">宿主如何建立调用表</h2>
+
+<p><code class="language-plaintext highlighter-rouge">PluginSystem</code> 构造时从自己的 Qt 元对象遍历方法，并按两项条件收录方法：公开槽，首个参数的元类型为 <code class="language-plaintext highlighter-rouge">const QObject *</code>。对于每个符合约定的入口，宿主用方法名和<strong>首参之后</strong>的参数类型 ID 生成 <code class="language-plaintext highlighter-rouge">FunctionSig</code>，把完整的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code> 作为值存入调用表。</p>
+
+<p>这种映射同时保留了两种签名。按 SDK 签名查表时，键只有插件交付的业务参数。执行时使用 Qt 保留的完整签名，宿主因此可以得到调用者。不同重载按业务参数类型区分，返回类型由实际调用时的返回参数与元方法对应。</p>
+
+<figure>
+  <a href="/assets/figures/plugin-load.svg">
+    <img src="/assets/figures/plugin-load.svg" width="1260" height="621" loading="lazy" decoding="async" alt="宿主装载候选插件，经原生或 Luau 载体创建对象，再完成初始化和登记" />
+  </a>
+  <figcaption>装载产生插件实例，调用表在初始化前交付</figcaption>
+</figure>
+
+<p>普通插件装载时，<code class="language-plaintext highlighter-rouge">applyFunctionTables()</code> 通过 <code class="language-plaintext highlighter-rouge">CallTableEvent</code> 将调用表及接收对象交给插件。SDK 内部的 <code class="language-plaintext highlighter-rouge">WingPluginCallsCore</code> 处理这次事件。该过程发生在 <code class="language-plaintext highlighter-rouge">init()</code> 之前，插件构造函数中的对象尚未收到调用表。插件创建 <code class="language-plaintext highlighter-rouge">WingPluginWidget</code> 时，窗口从所有者取得表和接收对象，并保存插件身份。因而一个按钮即使位于插件窗口内，宿主识别出的调用者仍是该插件实例。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/class/plugin/pluginsystem.cpp">宿主建表和装载时机</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingplugincalls.cpp">SDK 接收调用表</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingpluginwidget.cpp">插件窗口的调用上下文</a></p>
+
+<h2 id="公共宏与-qt-元对象分派">公共宏与 Qt 元对象分派</h2>
+
+<p><code class="language-plaintext highlighter-rouge">SETUP_CALL_CONTEXT</code> 是这组 SDK 函数的共同入口。它用 <code class="language-plaintext highlighter-rouge">__func__</code> 得到名称，并从成员函数指针的参数类型生成元类型 ID；签名键可以在同一个函数内复用。宏从当前对象的调用表取得对应的 <code class="language-plaintext highlighter-rouge">QMetaMethod</code>。类型无法组成签名或签名不在表中时，SDK 会留下 <code class="language-plaintext highlighter-rouge">[InvokeCall]</code> 诊断信息。</p>
+
+<p>随后由 SDK 函数显式调用 <code class="language-plaintext highlighter-rouge">QMetaMethod::invoke()</code>。接收对象来自 <code class="language-plaintext highlighter-rouge">callReceiver()</code>，首个实参由 <code class="language-plaintext highlighter-rouge">getSender()</code> 提供，业务参数随后传入。具有返回值的接口还会提供 <code class="language-plaintext highlighter-rouge">qReturnArg</code>，由元调用把返回值写入 SDK 的局部变量。元对象描述负责方法匹配和调用；当接口指定 <code class="language-plaintext highlighter-rouge">Qt::DirectConnection</code> 时，目标槽立即在发起调用的线程执行。线程约束仍由各接口约定，直接连接本身不会将操作转交给 GUI 线程。</p>
+
+<p>注册自定义参数时应保持 SDK、插件与宿主使用相同的类型声明。遇到查表失败，先核对构建所用 SDK 和参数类型。若已取得有效的元方法，则继续核对调用方式、返回值类型和实际传入的对象。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/wingcore.h">公共宏和签名生成</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2-SDK/blob/51f4f7a6e82b31b5d3165aa67658f43886e237f6/iwingplugincalls.cpp">SDK 调用实现</a></p>
+
+<h2 id="宿主如何解析调用上下文">宿主如何解析调用上下文</h2>
+
+<p><code class="language-plaintext highlighter-rouge">PluginSystem</code> 的文档接口通过发送对象识别所属插件，并检查对象类型及停用状态。定位文档时，插件若在当前上下文中选定了文档句柄，宿主会查询该插件的句柄记录。当前句柄不存在时，由接口选择适用的回退；例如读取入口在没有指定句柄时使用主窗口的活动页。已经指定的句柄若解析失败，读取返回空结果。持有明确的文档上下文，可以让一组操作针对同一份文档，并使目标选择独立于当前可见的标签。</p>
+
+<p>查表失败、元调用未成功、宿主无法定位文档和文档的实际短读属于不同层级。SDK 读取函数会初始化一个空的 <code class="language-plaintext highlighter-rouge">QByteArray</code>，因此单看空数组无法区分这些原因。宿主侧的发送者校验、句柄选择以及读出的实际长度，分别提供了定位依据。</p>
+
+<p>插件间服务调用在宿主内部还有一次路由。<code class="language-plaintext highlighter-rouge">invokeService()</code> 把插件 ID、服务名、连接类型及参数描述交给 <code class="language-plaintext highlighter-rouge">PluginSystem::invokeServiceImpl()</code>。原生目标匹配接收插件的 Qt 元方法，并补入表示调用方的 <code class="language-plaintext highlighter-rouge">SenderInfo</code>。Luau 目标查找其导出的服务，把参数经 Qt 值转换交给目标 VM，再按请求类型转换返回值。普通文档调用与跨插件服务共用宿主管理的身份和生命周期，各自查找的是不同的目标。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/class/plugin/pluginsystem.cpp">原生分派与句柄解析</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/luau/runtime/scriptserviceapi.cpp">Luau 服务的参数与返回值转换</a></p>
+
+<h2 id="实例testplugin-读取-elf-签名">实例：TestPlugin 读取 ELF 签名</h2>
+
+<p>TestPlugin 的 <code class="language-plaintext highlighter-rouge">ReaderTestForm</code> 是 <code class="language-plaintext highlighter-rouge">WingPluginWidget</code>。点击 <strong>ByteArray</strong> 后，回调从界面取出偏移和长度，并调用 SDK 的 <code class="language-plaintext highlighter-rouge">readBytes()</code>。输入 <code class="language-plaintext highlighter-rouge">0</code> 和 <code class="language-plaintext highlighter-rouge">4</code> 时，该调用沿以下路径分派：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ReaderTestForm::readByteArray()
+  → IWingPluginCallsOp::readBytes(0, 4)
+  → SETUP_CALL_CONTEXT：用 readBytes(qsizetype, qsizetype) 取出 QMetaMethod
+  → QMetaMethod::invoke()：传入 PluginSystem、TestPlugin、0 和 4
+  → PluginSystem::readBytes(sender, offset, count)
+  → pluginCurrentEditor() → EditorView::readBytes()
+</code></pre></div></div>
+
+<p>SDK 实现显示了查表、传参和返回值的对应关系：</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">QByteArray</span> <span class="n">IWingPluginCallsOp</span><span class="o">::</span><span class="n">readBytes</span><span class="p">(</span><span class="n">qsizetype</span> <span class="n">offset</span><span class="p">,</span>
+                                         <span class="n">qsizetype</span> <span class="n">count</span><span class="p">)</span> <span class="k">const</span> <span class="p">{</span>
+    <span class="n">SETUP_CALL_CONTEXT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">IWingPluginCallsOp</span><span class="o">::</span><span class="n">readBytes</span><span class="p">);</span>
+    <span class="n">QByteArray</span> <span class="n">ret</span><span class="p">;</span>
+    <span class="n">m</span><span class="p">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">callReceiver</span><span class="p">(),</span> <span class="n">Qt</span><span class="o">::</span><span class="n">DirectConnection</span><span class="p">,</span> <span class="n">qReturnArg</span><span class="p">(</span><span class="n">ret</span><span class="p">),</span> <span class="n">getSender</span><span class="p">(),</span>
+             <span class="n">offset</span><span class="p">,</span> <span class="n">count</span><span class="p">);</span>
+    <span class="k">return</span> <span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>宿主首先核对 <code class="language-plaintext highlighter-rouge">sender</code>，随后把已定位的文档、偏移和长度交给浏览页。浏览页检查读取上限，在读锁内读取文档。以活动 ELF 文件为例，前四字节为 <code class="language-plaintext highlighter-rouge">7f 45 4c 46</code>，由 Qt 元调用写回 <code class="language-plaintext highlighter-rouge">ret</code>，最后由 TestPlugin 格式化显示。字节数组从文档到插件的返回路径与请求方向相反，期间无需把浏览页和缓冲区对象暴露给按钮回调。</p>
+
+<p><a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/TestPlugin/readertestform.cpp">按钮回调</a> · <a href="https://github.com/Wing-summer/WingHexExplorer2/blob/9ec05746b2396e0e1dc37834d0426ebd787297e6/src/control/editorview.cpp">浏览页读取实现</a> · <a href="/docs/zh/plugins/debugging/">调试断点和可复现实验</a></p>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> 更新时间:</strong> <time class="dt-published" datetime="2026-11-29T00:00:00+00:00">November 29, 2026</time></p>
+
+      </footer>
+
+      <section class="page__share">
+  <h4 class="page__share-title">分享</h4>
+
+  <a href="https://twitter.com/intent/tweet?text=WingHexExplorer2+%E6%8F%92%E4%BB%B6%E8%B0%83%E7%94%A8%E6%9C%BA%E5%88%B6%20https%3A%2F%2Fwinghexexplorer2-10p3s478.maozi.io%2Fposts%2Fplugin-calls%2F" class="btn btn--twitter" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 Twitter"><i class="fab fa-fw fa-twitter" aria-hidden="true"></i><span> Twitter</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwinghexexplorer2-10p3s478.maozi.io%2Fposts%2Fplugin-calls%2F" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 Facebook"><i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://winghexexplorer2-10p3s478.maozi.io/posts/plugin-calls/" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="分享 LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+</section>
+
+
+      
+        
+  <nav class="pagination">
+    
+      <a href="/posts/piece-tree/" class="pagination--pager" title="Piece Tree 与超大文件">上一页</a>
+    
+    
+      <a href="#" class="pagination--pager disabled">下一页</a>
+    
+  </nav>
+
+
+      
+    </div>
+
+    
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>关注:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. 技术来自于 <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

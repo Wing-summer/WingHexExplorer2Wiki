@@ -1,0 +1,543 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Plugin Debugging - WingHexExplorer2</title>
+<meta name="description" content="Debug a native plugin">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/plugins/debugging/">
+  <link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/plugins/debugging/">
+  <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="Plugin Debugging">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/docs/en/plugins/debugging/">
+
+
+  <meta property="og:description" content="Debug a native plugin">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T10:28:48+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/plugins/debugging/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single guide-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/en/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/en/">
+          WingHexExplorer2
+          <span class="site-subtitle">Hex and binary explorer</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/en/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Blog (中文)</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/docs/"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/about/"
+                
+                
+              >About</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/docs/zh/plugins/debugging/" lang="zh-CN" hreflang="zh-CN" data-site-language="zh">中文</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="Switch to light theme"
+                data-label-dark="Switch to dark theme">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+
+<nav class="nav__list guide-sidebar">
+  
+    <a class="guide-sidebar__index" href="/en/docs/">Documentation</a>
+  
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">User guide</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/user/installation/">Installation</a></li>
+            
+              <li><a href="/docs/en/user/quick-start/">Quick Start</a></li>
+            
+              <li><a href="/docs/en/user/interface/">Editor Interface</a></li>
+            
+              <li><a href="/docs/en/user/file-operations/">File Operations</a></li>
+            
+              <li><a href="/docs/en/user/edit-and-save/">Edit and Save</a></li>
+            
+              <li><a href="/docs/en/user/selections/">Cursor and Selections</a></li>
+            
+              <li><a href="/docs/en/user/search-and-compare/">Find and Jump</a></li>
+            
+              <li><a href="/docs/en/user/binary-comparison/">Binary Comparison</a></li>
+            
+              <li><a href="/docs/en/user/workspaces/">Bookmarks and Workspaces</a></li>
+            
+              <li><a href="/docs/en/user/windows/">Views and Layouts</a></li>
+            
+              <li><a href="/docs/en/user/large-files/">Very Large Files</a></li>
+            
+              <li><a href="/docs/en/user/plugins/">Manage Plugins</a></li>
+            
+              <li><a href="/docs/en/user/settings/">Application Settings</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Scripting</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/scripting/quick-start/">First Luau Script</a></li>
+            
+              <li><a href="/docs/en/scripting/editor/">Script Editor</a></li>
+            
+              <li><a href="/docs/en/scripting/settings-and-format/">Script Settings and Formatting</a></li>
+            
+              <li><a href="/docs/en/scripting/modules/">Luau Modules</a></li>
+            
+              <li><a href="/docs/en/scripting/reader/">Read Documents</a></li>
+            
+              <li><a href="/docs/en/scripting/ctl/">Write and Undo</a></li>
+            
+              <li><a href="/docs/en/scripting/documents/">Analyze Binary Files</a></li>
+            
+              <li><a href="/docs/en/scripting/ui-and-utilities/">Script UI and Utilities</a></li>
+            
+              <li><a href="/docs/en/scripting/debug-and-run/">Run and Debug</a></li>
+            
+              <li><a href="/docs/en/scripting/projects/">Script Projects and Packages</a></li>
+            
+              <li><a href="/docs/en/scripting/headless/">Headless Scripts</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Plugin development</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/plugins/environment/">Plugin Development Setup</a></li>
+            
+              <li><a href="/docs/en/plugins/cpp/">C++ Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/luau/">Luau Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/lifecycle-and-api/">Plugin Lifecycle</a></li>
+            
+              <li><a href="/docs/en/plugins/devices/">Device Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/debugging/" aria-current="page">Plugin Debugging</a></li>
+            
+              <li><a href="/docs/en/plugins/distribution/">Distribute Plugins</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork" lang="en-US">
+    <meta itemprop="headline" content="Plugin Debugging">
+    <meta itemprop="description" content="Debug a native plugin">
+    <meta itemprop="datePublished" content="2026-12-05T10:28:48+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/plugins/debugging/" itemprop="url">Plugin Debugging
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#debug-a-native-plugin">Debug a native plugin</a></li><li><a href="#trace-testplugins-elf-signature-read">Trace TestPlugin’s ELF signature read</a></li><li><a href="#debug-a-luau-plugin">Debug a Luau plugin</a></li><li><a href="#locate-the-failing-stage">Locate the failing stage</a></li><li><a href="#find-the-failing-call">Find the failing call</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="debug-a-native-plugin">Debug a native plugin</h2>
+
+<ol>
+  <li>Build with a host-compatible toolchain and retain debug symbols. Use a separate development installation and test data.</li>
+  <li>Deploy the plugin to the relevant folder and enable its ID in plugin settings. Launch or attach to the host from an IDE. Set breakpoints in <code class="language-plaintext highlighter-rouge">init</code> and in a callback triggered by a user action.</li>
+  <li>Start the host and inspect <code class="language-plaintext highlighter-rouge">init</code>, including the settings object, resource paths, and return value. Trigger the plugin action and inspect the callback’s document, offset, and arguments. Check cleanup on normal shutdown.</li>
+</ol>
+
+<h2 id="trace-testplugins-elf-signature-read">Trace TestPlugin’s ELF signature read</h2>
+
+<p>Prepare the host and TestPlugin with debug symbols as described in <a href="/docs/en/plugins/cpp/">C++ Plugins</a>. Confirm that the debugger loaded symbols for the binaries you are running. Open the Linux executable in the host. In <strong>TestPlugin → Test → Reader</strong>, enter offset 0 and length 4, then click <strong>ByteArray</strong>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Breakpoint</th>
+      <th>What to inspect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ReaderTestForm::readByteArray()</code></td>
+      <td>The two controls supply 0 and 4.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">IWingPluginCallsOp::readBytes()</code></td>
+      <td>Step over <code class="language-plaintext highlighter-rouge">SETUP_CALL_CONTEXT</code>. Check <code class="language-plaintext highlighter-rouge">m.isValid()</code> and the additional sender parameter on the host method.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">PluginSystem::readBytes()</code></td>
+      <td><code class="language-plaintext highlighter-rouge">sender</code> is TestPlugin. Step into <code class="language-plaintext highlighter-rouge">pluginCurrentEditor()</code> and confirm that it resolves to the open ELF file.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">EditorView::readBytes()</code></td>
+      <td>Inspect the offset, count and returned bytes. The plugin window should show <code class="language-plaintext highlighter-rouge">7f 45 4c 46</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If <code class="language-plaintext highlighter-rouge">m</code> is invalid after the macro, check the <code class="language-plaintext highlighter-rouge">[InvokeCall]</code> log and SDK compatibility. If the host slot runs but selects the wrong page, inspect the plugin’s document handle. Repeat the read at the end of a known file to verify that the caller handles a short result.</p>
+
+<h2 id="debug-a-luau-plugin">Debug a Luau plugin</h2>
+
+<p>Open the plugin’s <code class="language-plaintext highlighter-rouge">.wluaproj</code> from the full editor. Set a breakpoint in its entry or a callback and choose <strong>Debug</strong>. Trigger the action in the main window and inspect variables and the call stack. If you edit the source while paused, restart the session to run a snapshot of the updated source. Close test device documents before ending a device plugin session. <a href="/docs/en/plugins/luau/">Luau plugin example</a></p>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-en-dark.png" width="1436" height="896" alt="Luau debugger paused with local variables and the call stack visible" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>At a breakpoint, use the call stack to identify the function and inspect the selected frame’s locals</figcaption>
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-project-debug-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-project-debug-en-light.png" width="1436" height="896" alt="Luau debugger paused with local variables and the call stack visible" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>At a breakpoint, use the call stack to identify the function and inspect the selected frame’s locals</figcaption>
+</figure>
+
+<h2 id="locate-the-failing-stage">Locate the failing stage</h2>
+
+<ul>
+  <li><strong>Discovery.</strong> Check the directory, extension, and access permissions for the plugin kind.</li>
+  <li><strong>Loading.</strong> Look up the ID in the host log. Verify SDK, target architecture, dependencies, enablement, and trust configuration.</li>
+  <li><strong>Invocation.</strong> Reproduce with the smallest input and check the registered name, document validity, and signature. Include the host version, plugin kind, and first relevant error in a report.</li>
+</ul>
+
+<h2 id="find-the-failing-call">Find the failing call</h2>
+
+<p>Verify the loading process with a known example before switching to the artifact under test. If the initialization breakpoint never hits, check discovery, trust and binary compatibility first. If initialization hits and the action does not, verify which handler was registered and how it was triggered. Change one input at a time to identify which step caused the failure.</p>
+
+<figure>
+  <a href="/assets/figures/plugins-debugging-en.svg">
+    <img src="/assets/figures/plugins-debugging-en.svg" width="1260" height="462" loading="lazy" decoding="async" alt="First load, inspect plugin ID and logs, did the initialization run?. Action callback, invoke one known action, did the callback return?. Normal unload, close the test document, did the registered entry disappear?" />
+  </a>
+  <figcaption>Check that initialization runs, the callback returns, and the registered entry disappears on unload</figcaption>
+</figure>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T10:28:48+00:00">December 5, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+        
+
+
+
+
+<nav class="guide-pagination" aria-label="Chapter navigation">
+  
+    <a href="/docs/en/plugins/devices/" rel="prev">
+      <small>Previous chapter</small>
+      Device Plugins
+    </a>
+  
+  
+    <a href="/docs/en/plugins/distribution/" rel="next">
+      <small>Next chapter</small>
+      Distribute Plugins
+    </a>
+  
+</nav>
+
+
+      
+    </div>
+
+    
+    
+    <div class="article__license"><div class="license">
+        <p align="center">Licensed under <a itemprop="license" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Attribution-NonCommercial-ShareAlike 4.0 International</a>.
+          <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+            <img alt="Attribution-NonCommercial-ShareAlike 4.0 International" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png">
+          </a>
+        </p>
+      </div>
+    </div>
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

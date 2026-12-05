@@ -1,0 +1,524 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="zh-CN" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>分析二进制文件 - WingHexExplorer2</title>
+<meta name="description" content="标注 WingHexExplorer2 的文件头">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/scripting/documents/">
+  <link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/scripting/documents/">
+  <meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="分析二进制文件">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/scripting/documents/">
+
+
+  <meta property="og:description" content="标注 WingHexExplorer2 的文件头">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T10:28:48+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/scripting/documents/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single guide-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">转到主导航栏</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">转到内容</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">转到底部</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/">
+          WingHexExplorer2
+          <span class="site-subtitle">羽云十六进制浏览器2</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/"
+                
+                
+              >主页</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >博客</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/docs/"
+                
+                
+              >文档</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/about/"
+                
+                
+              >关于</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/docs/en/scripting/documents/" lang="en-US" hreflang="en-US" data-site-language="en">English</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="切换到浅色主题"
+                data-label-dark="切换到深色主题">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">切换菜单</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+
+<nav class="nav__list guide-sidebar">
+  
+    <a class="guide-sidebar__index" href="/docs/">文档目录</a>
+  
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">切换菜单</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">用户手册</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/user/installation/">安装与启动</a></li>
+            
+              <li><a href="/docs/zh/user/quick-start/">快速入门</a></li>
+            
+              <li><a href="/docs/zh/user/interface/">编辑器界面</a></li>
+            
+              <li><a href="/docs/zh/user/file-operations/">文件操作</a></li>
+            
+              <li><a href="/docs/zh/user/edit-and-save/">编辑与保存</a></li>
+            
+              <li><a href="/docs/zh/user/selections/">光标与选区</a></li>
+            
+              <li><a href="/docs/zh/user/search-and-compare/">查找与跳转</a></li>
+            
+              <li><a href="/docs/zh/user/binary-comparison/">二进制比较</a></li>
+            
+              <li><a href="/docs/zh/user/workspaces/">书签与工作区</a></li>
+            
+              <li><a href="/docs/zh/user/windows/">视图与布局</a></li>
+            
+              <li><a href="/docs/zh/user/large-files/">超大文件编辑</a></li>
+            
+              <li><a href="/docs/zh/user/plugins/">插件管理</a></li>
+            
+              <li><a href="/docs/zh/user/settings/">应用设置</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">脚本开发</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/scripting/quick-start/">第一个 Luau 脚本</a></li>
+            
+              <li><a href="/docs/zh/scripting/editor/">脚本编辑器</a></li>
+            
+              <li><a href="/docs/zh/scripting/settings-and-format/">脚本设置与格式化</a></li>
+            
+              <li><a href="/docs/zh/scripting/modules/">Luau 模块</a></li>
+            
+              <li><a href="/docs/zh/scripting/reader/">读取文档</a></li>
+            
+              <li><a href="/docs/zh/scripting/ctl/">写入与撤销</a></li>
+            
+              <li><a href="/docs/zh/scripting/documents/" aria-current="page">分析二进制文件</a></li>
+            
+              <li><a href="/docs/zh/scripting/ui-and-utilities/">脚本界面与工具</a></li>
+            
+              <li><a href="/docs/zh/scripting/debug-and-run/">运行与调试</a></li>
+            
+              <li><a href="/docs/zh/scripting/projects/">脚本项目与打包</a></li>
+            
+              <li><a href="/docs/zh/scripting/headless/">无头脚本</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">插件开发</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/zh/plugins/environment/">插件开发环境</a></li>
+            
+              <li><a href="/docs/zh/plugins/cpp/">C++ 插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/luau/">Luau 插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/lifecycle-and-api/">插件生命周期</a></li>
+            
+              <li><a href="/docs/zh/plugins/devices/">设备插件</a></li>
+            
+              <li><a href="/docs/zh/plugins/debugging/">插件调试</a></li>
+            
+              <li><a href="/docs/zh/plugins/distribution/">插件发布</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork" lang="zh-CN">
+    <meta itemprop="headline" content="分析二进制文件">
+    <meta itemprop="description" content="标注 WingHexExplorer2 的文件头">
+    <meta itemprop="datePublished" content="2026-12-05T10:28:48+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/scripting/documents/" itemprop="url">分析二进制文件
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> 目录</h4></header>
+              <ul class="toc__menu"><li><a href="#标注-winghexexplorer2-的文件头">标注 WingHexExplorer2 的文件头</a></li><li><a href="#按字段读取并生成标注">按字段读取并生成标注</a></li><li><a href="#核对脚本标注的字段">核对脚本标注的字段</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="标注-winghexexplorer2-的文件头">标注 WingHexExplorer2 的文件头</h2>
+
+<ol>
+  <li>在完整编辑器中打开 <a href="/docs/zh/user/quick-start/">WingHexExplorer2 的 Linux 可执行文件</a>。下载 <a href="/assets/examples/elf-header.luau">elf-header.luau</a>。</li>
+  <li>在主窗口选择 <strong>脚本 → 脚本编辑器</strong>，打开脚本并选择 <strong>调试器 → 运行</strong>。脚本从当前文档读取 ELF 签名、位数和字节序，再按 ELF32 或 ELF64 的布局建立字段范围。</li>
+  <li>回到主窗口打开 <strong>标注</strong> 面板。双击 <code class="language-plaintext highlighter-rouge">ELF.EI_CLASS</code> 可定位到偏移 <code class="language-plaintext highlighter-rouge">0x04</code>。<code class="language-plaintext highlighter-rouge">ELF.e_entry</code>、<code class="language-plaintext highlighter-rouge">ELF.e_phoff</code> 和 <code class="language-plaintext highlighter-rouge">ELF.e_shoff</code> 的起止偏移随位数而变化。</li>
+</ol>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-elf-annotations-zh-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-elf-annotations-zh-dark.png" width="1436" height="570" alt="WingHexExplorer2 自身的 ELF 文件头按字段着色，标注面板列出 ELF.EI_MAG、ELF.EI_CLASS 和后续字段" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>ELF 文件头的着色范围和字段名称</figcaption>
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-elf-annotations-zh-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/script-elf-annotations-zh-light.png" width="1436" height="570" alt="WingHexExplorer2 自身的 ELF 文件头按字段着色，标注面板列出 ELF.EI_MAG、ELF.EI_CLASS 和后续字段" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>ELF 文件头的着色范围和字段名称</figcaption>
+</figure>
+
+<h2 id="按字段读取并生成标注">按字段读取并生成标注</h2>
+
+<p><code class="language-plaintext highlighter-rouge">@s/binaryreader</code> 负责检查读取边界并记录字段范围。<code class="language-plaintext highlighter-rouge">@s/analysis</code> 在验证完成后把这些范围作为一组标注应用到文档。一次撤销可撤回本次标注，也可将分析保存为<a href="/docs/zh/user/workspaces/">工作区</a>。</p>
+
+<p>要继续解析节、段和目录，使用仓库中完整的 <code class="language-plaintext highlighter-rouge">elfparser.luau</code> 或 <code class="language-plaintext highlighter-rouge">peparser.luau</code>。复制整个示例目录，保留两个入口使用的 <code class="language-plaintext highlighter-rouge">lib/</code>。 <a href="https://github.com/Wing-summer/WingHexExplorer2/tree/9ec05746b2396e0e1dc37834d0426ebd787297e6/examples/file-structure">ELF 与 PE 完整示例</a></p>
+
+<h2 id="核对脚本标注的字段">核对脚本标注的字段</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>字段</th>
+      <th>ELF32 偏移</th>
+      <th>ELF64 偏移</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">e_entry</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x18</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x18</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">e_phoff</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x1C</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x20</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">e_shoff</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x20</code></td>
+      <td><code class="language-plaintext highlighter-rouge">0x28</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">EI_CLASS</code> 决定三处字段是四字节还是八字节，<code class="language-plaintext highlighter-rouge">EI_DATA</code> 决定解析字节序。脚本最后核对 <code class="language-plaintext highlighter-rouge">e_ehsize</code> 与解析出的总长度，通过后才提交标注。在只导出了签名的文件上重试时，脚本应在读取余下字段时停止，标注列表不会添加部分结果。</p>
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> 更新时间:</strong> <time class="dt-published" datetime="2026-12-05T10:28:48+00:00">December 5, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+        
+
+
+
+
+<nav class="guide-pagination" aria-label="章节导航">
+  
+    <a href="/docs/zh/scripting/ctl/" rel="prev">
+      <small>上一章</small>
+      写入与撤销
+    </a>
+  
+  
+    <a href="/docs/zh/scripting/ui-and-utilities/" rel="next">
+      <small>下一章</small>
+      脚本界面与工具
+    </a>
+  
+</nav>
+
+
+      
+    </div>
+
+    
+    
+    <div class="article__license"><div class="license">
+        <p align="center">本文遵守 <a itemprop="license" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Attribution-NonCommercial-ShareAlike 4.0 International</a> 许可协议。
+          <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+            <img alt="Attribution-NonCommercial-ShareAlike 4.0 International" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png">
+          </a>
+        </p>
+      </div>
+    </div>
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>关注:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. 技术来自于 <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

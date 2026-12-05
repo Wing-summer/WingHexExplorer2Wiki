@@ -1,0 +1,548 @@
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.26.2 by Michael Rose
+  Copyright 2013-2024 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js">
+  <head>
+    <meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Script Editor - WingHexExplorer2</title>
+<meta name="description" content="Choose an editing and execution environment">
+
+
+  <meta name="author" content="寂静的羽夏">
+  
+  <meta property="article:author" content="寂静的羽夏">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en-US" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/scripting/editor/">
+  <link rel="alternate" hreflang="zh-CN" href="https://winghexexplorer2-10p3s478.maozi.io/docs/zh/scripting/editor/">
+  <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="WingHexExplorer2">
+<meta property="og:title" content="Script Editor">
+<meta property="og:url" content="https://winghexexplorer2-10p3s478.maozi.io/docs/en/scripting/editor/">
+
+
+  <meta property="og:description" content="Choose an editing and execution environment">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T10:28:48+00:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/scripting/editor/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="WingHexExplorer2 Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<script src="/assets/js/site-language.js"></script>
+
+<!-- For all browsers -->
+<link id="site-theme-dark" rel="stylesheet" href="/assets/css/main.css" media="not all and (prefers-color-scheme: light)">
+<link id="site-theme-light" rel="stylesheet" href="/assets/css/light.css" media="(prefers-color-scheme: light)">
+<script src="/assets/js/site-theme.js"></script>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<link rel="icon" type="image/png" href="/assets/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="shortcut icon" href="/assets/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="WingHexExplorer2" />
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single guide-page" dir="ltr">
+    
+<nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+
+
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/en/"><img src="/assets/favicon.svg" alt="WingHexExplorer2"></a>
+        
+        <a class="site-title" href="/en/">
+          WingHexExplorer2
+          <span class="site-subtitle">Hex and binary explorer</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a
+                href="/en/"
+                
+                
+              >Home</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/posts/"
+                
+                
+              >Blog (中文)</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/docs/"
+                
+                
+              >Documentation</a>
+            </li><li class="masthead__menu-item">
+              <a
+                href="/en/about/"
+                
+                
+              >About</a>
+            </li>
+            
+            <li class="masthead__menu-item"><a href="/docs/zh/scripting/editor/" lang="zh-CN" hreflang="zh-CN" data-site-language="zh">中文</a></li>
+          
+        </ul>
+        <button class="site-theme-toggle" type="button" data-theme-toggle hidden
+                data-label-light="Switch to light theme"
+                data-label-dark="Switch to dark theme">
+          <svg class="site-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="site-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/>
+          </svg>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+  
+    
+      
+      
+      
+      
+    
+    
+      
+
+
+
+
+<nav class="nav__list guide-sidebar">
+  
+    <a class="guide-sidebar__index" href="/en/docs/">Documentation</a>
+  
+  
+  <input id="ac-toc" name="accordion-toc" type="checkbox" />
+  <label for="ac-toc">Toggle menu</label>
+  <ul class="nav__items">
+    
+      
+      
+        <li>
+          
+            <span class="nav__sub-title">User guide</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/user/installation/">Installation</a></li>
+            
+              <li><a href="/docs/en/user/quick-start/">Quick Start</a></li>
+            
+              <li><a href="/docs/en/user/interface/">Editor Interface</a></li>
+            
+              <li><a href="/docs/en/user/file-operations/">File Operations</a></li>
+            
+              <li><a href="/docs/en/user/edit-and-save/">Edit and Save</a></li>
+            
+              <li><a href="/docs/en/user/selections/">Cursor and Selections</a></li>
+            
+              <li><a href="/docs/en/user/search-and-compare/">Find and Jump</a></li>
+            
+              <li><a href="/docs/en/user/binary-comparison/">Binary Comparison</a></li>
+            
+              <li><a href="/docs/en/user/workspaces/">Bookmarks and Workspaces</a></li>
+            
+              <li><a href="/docs/en/user/windows/">Views and Layouts</a></li>
+            
+              <li><a href="/docs/en/user/large-files/">Very Large Files</a></li>
+            
+              <li><a href="/docs/en/user/plugins/">Manage Plugins</a></li>
+            
+              <li><a href="/docs/en/user/settings/">Application Settings</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Scripting</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/scripting/quick-start/">First Luau Script</a></li>
+            
+              <li><a href="/docs/en/scripting/editor/" aria-current="page">Script Editor</a></li>
+            
+              <li><a href="/docs/en/scripting/settings-and-format/">Script Settings and Formatting</a></li>
+            
+              <li><a href="/docs/en/scripting/modules/">Luau Modules</a></li>
+            
+              <li><a href="/docs/en/scripting/reader/">Read Documents</a></li>
+            
+              <li><a href="/docs/en/scripting/ctl/">Write and Undo</a></li>
+            
+              <li><a href="/docs/en/scripting/documents/">Analyze Binary Files</a></li>
+            
+              <li><a href="/docs/en/scripting/ui-and-utilities/">Script UI and Utilities</a></li>
+            
+              <li><a href="/docs/en/scripting/debug-and-run/">Run and Debug</a></li>
+            
+              <li><a href="/docs/en/scripting/projects/">Script Projects and Packages</a></li>
+            
+              <li><a href="/docs/en/scripting/headless/">Headless Scripts</a></li>
+            
+          </ul>
+          
+        </li>
+      
+        <li>
+          
+            <span class="nav__sub-title">Plugin development</span>
+          
+
+          
+          <ul>
+            
+              <li><a href="/docs/en/plugins/environment/">Plugin Development Setup</a></li>
+            
+              <li><a href="/docs/en/plugins/cpp/">C++ Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/luau/">Luau Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/lifecycle-and-api/">Plugin Lifecycle</a></li>
+            
+              <li><a href="/docs/en/plugins/devices/">Device Plugins</a></li>
+            
+              <li><a href="/docs/en/plugins/debugging/">Plugin Debugging</a></li>
+            
+              <li><a href="/docs/en/plugins/distribution/">Distribute Plugins</a></li>
+            
+          </ul>
+          
+        </li>
+      
+    
+  </ul>
+</nav>
+
+    
+  
+  </div>
+
+
+
+  <article class="page" itemscope itemtype="https://schema.org/CreativeWork" lang="en-US">
+    <meta itemprop="headline" content="Script Editor">
+    <meta itemprop="description" content="Choose an editing and execution environment">
+    <meta itemprop="datePublished" content="2026-12-05T10:28:48+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">
+            <a href="https://winghexexplorer2-10p3s478.maozi.io/docs/en/scripting/editor/" itemprop="url">Script Editor
+</a>
+          </h1>
+          
+
+
+        </header>
+      
+
+      <section class="page__content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu"><li><a href="#choose-an-editing-and-execution-environment">Choose an editing and execution environment</a></li><li><a href="#use-symbols-and-diagnostics">Use symbols and diagnostics</a></li><li><a href="#check-completion-and-the-run-target">Check completion and the run target</a></li><li><a href="#read-console-output-and-the-application-log">Read console output and the application log</a></li></ul>
+            </nav>
+          </aside>
+        
+        <h2 id="choose-an-editing-and-execution-environment">Choose an editing and execution environment</h2>
+
+<p>Open <strong>Script → Script editor</strong> from the main window to work within the full host. Use this route for scripts that access the current hex document, and activate that document first. If you only need to edit scripts, start <code class="language-plaintext highlighter-rouge">WingHexExplorer2 --script file.luau</code>. The standalone editor opens the file. Choose <strong>Run</strong> or <strong>Debug</strong> to execute it.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Source editor</td>
+      <td>Edit standalone scripts, project modules, and supported text resources. Luau files have diagnostics, completion, and definition navigation.</td>
+    </tr>
+    <tr>
+      <td>Project files</td>
+      <td>Check the active project’s entry, modules, and resources. Run targets the project’s entry while a project is open.</td>
+    </tr>
+    <tr>
+      <td>Console</td>
+      <td>Execute code interactively and inspect immediate results. Use it to check values or verify individual API calls.</td>
+    </tr>
+    <tr>
+      <td>Output and debugger panels</td>
+      <td>Read script output. When execution pauses, use variables and the call stack to locate errors.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/script-first-run-en-dark.png" style="--screenshot-source-width: 960px">
+    <img src="/assets/screenshots/script-first-run-en-dark.png" width="960" height="600" alt="The script editor shows hello.luau and its execution output." loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/script-first-run-en-light.png" style="--screenshot-source-width: 960px">
+    <img src="/assets/screenshots/script-first-run-en-light.png" width="960" height="600" alt="The script editor shows hello.luau and its execution output." loading="lazy" decoding="async" />
+  </a>
+  
+</figure>
+
+<h2 id="use-symbols-and-diagnostics">Use symbols and diagnostics</h2>
+
+<ol>
+  <li>Open the <a href="/assets/examples/read-header.luau">header-reading script</a> and inspect the signature at <code class="language-plaintext highlighter-rouge">document:read_bytes</code>. Its arguments are a starting offset and a byte count.</li>
+  <li>If an import fails, check the path relative to the importing script, whether the project is open, and whether the module uses <code class="language-plaintext highlighter-rouge">@s/</code> or <code class="language-plaintext highlighter-rouge">@b/</code>. Use the symbol catalog to browse host modules and APIs exported by plugins.</li>
+  <li>Run the script against the active sample document. Expect <code class="language-plaintext highlighter-rouge">Header: 7f454c46</code>. If a similar call works in the console but the script fails, check the execution context, active document, and module path. <a href="/docs/en/scripting/modules/">Module resolution</a> · <a href="/docs/en/scripting/debug-and-run/">Debugging</a></li>
+</ol>
+
+<h2 id="check-completion-and-the-run-target">Check completion and the run target</h2>
+
+<p>In a standalone source file, enter the example print call, confirm the symbol with completion, inspect diagnostics, then save and run. If the same line works in the console but the file prints nothing, check whether the run target is a project entry point. For a report, record the source tab, project entry and output panel.</p>
+
+<figure>
+  <a href="/assets/figures/scripting-editor-en.svg">
+    <img src="/assets/figures/scripting-editor-en.svg" width="1260" height="462" loading="lazy" decoding="async" alt="While editing, symbol completion, available types and signatures. Before running, diagnostics, source location and message. After running, script output, entry point and printed values" />
+  </a>
+  <figcaption>Completion shows types and signatures, diagnostics point to source locations, and the output pane shows script results</figcaption>
+</figure>
+
+<h2 id="read-console-output-and-the-application-log">Read console output and the application log</h2>
+
+<p>The script console shows the result of the current command. Messages sent with <code class="language-plaintext highlighter-rouge">log.info()</code>, <code class="language-plaintext highlighter-rouge">log.warn()</code>, or <code class="language-plaintext highlighter-rouge">log.error()</code> appear in the main window’s <strong>Log</strong> pane with a severity prefix.</p>
+
+<figure class="screenshot--dark software-screenshot">
+  <a href="/assets/screenshots/user-log-levels-en-dark.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-log-levels-en-dark.png" width="1436" height="232" alt="Script console next to the application log with information, warning, and error entries" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>The console and application log use colors for the active theme</figcaption>
+</figure>
+
+<figure class="screenshot--light software-screenshot">
+  <a href="/assets/screenshots/user-log-levels-en-light.png" style="--screenshot-source-width: 1436px">
+    <img src="/assets/screenshots/user-log-levels-en-light.png" width="1436" height="232" alt="Script console next to the application log with information, warning, and error entries" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>The console and application log use colors for the active theme</figcaption>
+</figure>
+
+
+        
+      </section>
+
+
+      <footer class="page__meta">
+        
+        
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T10:28:48+00:00">December 5, 2026</time></p>
+
+      </footer>
+
+      
+
+      
+        
+
+
+
+
+<nav class="guide-pagination" aria-label="Chapter navigation">
+  
+    <a href="/docs/en/scripting/quick-start/" rel="prev">
+      <small>Previous chapter</small>
+      First Luau Script
+    </a>
+  
+  
+    <a href="/docs/en/scripting/settings-and-format/" rel="next">
+      <small>Next chapter</small>
+      Script Settings and Formatting
+    </a>
+  
+</nav>
+
+
+      
+    </div>
+
+    
+    
+    <div class="article__license"><div class="license">
+        <p align="center">Licensed under <a itemprop="license" rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Attribution-NonCommercial-ShareAlike 4.0 International</a>.
+          <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+            <img alt="Attribution-NonCommercial-ShareAlike 4.0 International" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png">
+          </a>
+        </p>
+      </div>
+    </div>
+    
+
+    
+
+  </article>
+  
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+<!-- end custom footer snippets -->
+        
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+      
+        
+          <li><a href="https://github.com/Wing-summer" rel="nofollow noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 <a href="https://www.cnblogs.com/wingsummer">寂静的羽夏 (wingsummer)</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
