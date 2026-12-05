@@ -1,0 +1,63 @@
+name: Build Maozi Cloud mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maozi-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.MAOZI_SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - name: Build the mirror
+        env:
+          JEKYLL_ENV: production
+          MAOZI_SITE_URL: ${{ vars.MAOZI_SITE_URL }}
+        run: |
+          if [[ ! "$MAOZI_SITE_URL" =~ ^https://[A-Za-z0-9.-]+/?$ ]]; then
+            echo 'MAOZI_SITE_URL must be an HTTPS origin, such as https://example.maozi.io.' >&2
+            exit 1
+          fi
+          mirror_config="$RUNNER_TEMP/maozi-config.yml"
+          printf 'url: "%s"\nbaseurl: ""\n' "${MAOZI_SITE_URL%/}" > "$mirror_config"
+          bundle exec jekyll build --safe --config "_config.yml,$mirror_config" \
+            --destination "$RUNNER_TEMP/maozi-site"
+          test -f "$RUNNER_TEMP/maozi-site/index.html"
+      - name: Publish static files to maozi-pages
+        run: |
+          branch=maozi-pages
+          publish_dir="$RUNNER_TEMP/maozi-pages"
+          remote_branch=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$remote_branch" ]]; then
+            git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git worktree add --detach "$publish_dir" FETCH_HEAD
+          else
+            git worktree add --orphan -b "$branch" "$publish_dir"
+          fi
+
+          mkdir -p "$publish_dir/_site"
+          rsync -a --delete "$RUNNER_TEMP/maozi-site/" "$publish_dir/_site/"
+          git -C "$publish_dir" add --all --force -- _site
+          if git -C "$publish_dir" diff --cached --quiet; then
+            exit 0
+          fi
+
+          git -C "$publish_dir" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Publish Maozi Cloud mirror from $GITHUB_SHA"
+          git -C "$publish_dir" push origin "HEAD:refs/heads/$branch"
