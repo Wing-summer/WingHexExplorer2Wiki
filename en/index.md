@@ -2,12 +2,13 @@
 layout: splash
 classes: home-page
 title: WingHexExplorer2
+seo_title: WingHexExplorer2 — Open-Source Hex Explorer for Binary Analysis
 translation_url: /
 description: WingHexExplorer2 is an open-source desktop explorer for inspecting, comparing, editing, and automating work on binary data.
 excerpt: Inspect and edit raw bytes, compare file revisions, and automate format analysis with Luau.
 header:
   overlay_color: "#22272d"
-  overlay_image: /assets/images/home-header-en.webp
+  overlay_image: /assets/images/home-header-en.jpg
   overlay_filter: "linear-gradient(to bottom, rgba(30, 34, 39, 0.96) 0%, rgba(30, 34, 39, 0.88) 50%, rgba(30, 34, 39, 0.52) 100%)"
   title_suffix: Hex and Binary Explorer
   actions:

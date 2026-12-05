@@ -2,12 +2,13 @@
 layout: splash
 classes: home-page
 title: WingHexExplorer2
+seo_title: WingHexExplorer2 — 开源十六进制浏览器与二进制分析工具
 translation_url: /en/
 description: 羽云十六进制浏览器2是用于查看、比较、编辑和自动化分析二进制数据的开源桌面工具。
 excerpt: 查看和编辑原始字节，比较文件版本，用 Luau 解析结构并自动化分析。
 header:
   overlay_color: "#22272d"
-  overlay_image: /assets/images/home-header-zh.webp
+  overlay_image: /assets/images/home-header-zh.jpg
   overlay_filter: "linear-gradient(to bottom, rgba(30, 34, 39, 0.96) 0%, rgba(30, 34, 39, 0.88) 50%, rgba(30, 34, 39, 0.52) 100%)"
   title_suffix: 羽云十六进制浏览器2
   actions:
